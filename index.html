@@ -447,7 +447,8 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&$('ov').c
 window.addEventListener('online',function(){sync(0)});
 document.documentElement.setAttribute('data-theme',S.th);document.documentElement.setAttribute('data-fs',S.fs);
 render();qa('.sc').forEach(function(x){x.className='sc'});$('sc-'+S.tab).className='sc on';
-sched();setTimeout(function(){sync(0)},600);
+if(!S.src||!S.src.length){S.src=['kk-data.json'];save();}
+           sched();setTimeout(function(){sync(0)},600);
 setInterval(function(){if(S.tab==='shelf')rShelf();tabs()},60000);
 })();
 </script></body></html>
