@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="ru" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17100C"><title>Круассан · Бариста</title>
+<style>
+:root{--bg:#17100C;--s1:#2A1D14;--s2:#33241A;--s3:#40301F;--tx:#F6EDE1;--mu:#C6B29C;--di:#95806C;--ln:rgba(233,180,76,.18);--ln2:rgba(233,180,76,.36);--go:#E9B44C;--ca:#C9873F;--ok:#6FBF73;--bad:#D9584F;--fs:15px;--tab:60px;--dp:Georgia,serif;--bd:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--mo:'Courier New',monospace}
+[data-theme=light]{--bg:#F7F1E7;--s1:#fff;--s2:#F3E9DB;--s3:#E7D9C4;--tx:#2A1C12;--mu:#6B5544;--di:#8C7561;--ln:rgba(120,80,40,.2);--ln2:rgba(120,80,40,.36);--go:#A9711A;--ca:#8E561D;--ok:#3E7F45;--bad:#B23A31}
+[data-fs=s]{--fs:14px}[data-fs=l]{--fs:17px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:var(--fs)/1.45 var(--bd);overflow:hidden}
+#app{position:absolute;inset:0;display:flex;flex-direction:column}
+.hd{flex:none;display:flex;align-items:center;gap:7px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;border-bottom:1px solid var(--ln)}
+.hd b{font-family:var(--dp);font-size:16px;flex:1;min-width:0}
+.chip{font:9.5px var(--mo);color:var(--mu);border:1px solid var(--ln);background:var(--s1);padding:6px 8px;border-radius:99px;cursor:pointer;white-space:nowrap;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+.ib{width:36px;height:36px;flex:none;border-radius:11px;border:1px solid var(--ln);background:var(--s1);color:var(--mu);font-size:15px;cursor:pointer}
+.ib.on{color:var(--go);border-color:var(--go)}
+.vw{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(var(--tab) + 26px + env(safe-area-inset-bottom))}
+.sc{display:none}.sc.on{display:block}
+.tb{flex:none;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;border-top:1px solid var(--ln)}
+.tb button{flex:1;border:0;background:none;color:var(--di);font:700 10px var(--bd);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.tb button.on{color:var(--tx)}.tb em{font-style:normal;font-size:17px}.tb button.on em{color:var(--go)}
+.tb i{position:absolute;top:4px;right:calc(50% - 20px);min-width:15px;height:15px;border-radius:9px;background:var(--bad);color:#fff;font:9px/15px var(--mo);font-style:normal;text-align:center}
+.cd{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--ln);border-radius:16px;padding:13px;margin-bottom:10px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 2px 8px}
+.sec h2{font-family:var(--dp);font-size:17px;margin:0}.sec span{font:9.5px var(--mo);color:var(--di)}
+.k{font:9.5px var(--mo);letter-spacing:.16em;text-transform:uppercase;color:var(--go);margin:0 0 6px}
+.mu{color:var(--mu)}.di{color:var(--di)}
+.pill{display:inline-block;font:9.5px var(--mo);padding:4px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);margin:0 4px 4px 0}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.go{color:var(--go);border-color:var(--go)}.pill.bad{color:var(--bad);border-color:var(--bad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);font:700 13px var(--bd);padding:10px 13px;border-radius:12px;cursor:pointer;line-height:1}
+.btn.go{background:linear-gradient(135deg,var(--go),var(--ca));color:#1B1108;border-color:transparent}.btn.sm{padding:8px 10px;font-size:12px}.btn.bl{width:100%}.btn.dg{color:var(--bad);border-color:var(--bad)}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips::-webkit-scrollbar{height:0}
+.ch{flex:none;padding:7px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--s1);color:var(--mu);font:700 12px var(--bd);cursor:pointer;white-space:nowrap}
+.ch.on{background:var(--go);color:#1B1108;border-color:transparent}.ch.lt{padding:6px 10px;font:11px var(--mo)}
+.ch i{font-style:normal;opacity:.6;font-size:10px;margin-left:4px}
+input,select,textarea{width:100%;font:14px var(--bd);color:var(--tx);background:var(--s1);border:1px solid var(--ln);border-radius:11px;padding:10px;outline:none}
+textarea{min-height:80px;line-height:1.5}
+label.lb{display:block;font:9px var(--mo);letter-spacing:.12em;text-transform:uppercase;color:var(--di);margin:0 0 5px}
+.fl{margin-bottom:10px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.seg{display:flex;gap:3px;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:none;color:var(--mu);font:700 12px var(--bd);padding:8px 3px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--go);color:#1B1108}
+.nt{border-left:2px solid var(--go);background:rgba(233,180,76,.09);padding:9px 11px;border-radius:0 11px 11px 0;font-size:12.5px;line-height:1.6;color:var(--mu);margin-bottom:10px}
+.nt.bad{border-color:var(--bad);background:rgba(217,88,79,.12)}.nt.ok{border-color:var(--ok);background:rgba(111,191,115,.1)}.nt b{color:var(--tx)}
+.li{display:flex;gap:11px;align-items:center;padding:11px;border-radius:15px;border:1px solid var(--ln);background:linear-gradient(150deg,var(--s2),var(--s1));cursor:pointer;margin-bottom:7px}
+.li .em{width:38px;height:38px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(233,180,76,.12)}
+.li b{display:block;font-size:14px}.li .mt{font:10px var(--mo);color:var(--di);margin-top:3px;display:block}
+.li .rt{margin-left:auto;text-align:right;flex:none}.li .rt b{font:14px var(--mo);color:var(--go)}.li .rt span{font:9px var(--mo);color:var(--di);display:block}
+.li.exp{border-color:var(--bad)}
+.hl{background:rgba(233,180,76,.34);border-radius:4px}
+.sbox{position:sticky;top:0;z-index:12;margin:-12px -12px 10px;padding:10px 12px 6px;background:var(--bg);border-bottom:1px solid var(--ln)}
+.srch{position:relative}.srch input{padding:12px 38px;font-size:15px;border-radius:14px;border-color:var(--ln2);background:var(--s2)}
+.srch .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--go)}
+.srch .cl{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:9px;background:var(--s3);color:var(--mu);cursor:pointer}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--ln);font-size:12.5px}.kv:last-child{border:0}
+.kv span{color:var(--di);font:10px var(--mo);flex:none}.kv b{text-align:right}
+.rc{display:flex;gap:7px;margin-top:10px}.rb{flex:1;text-align:center;padding:9px 4px;border-radius:12px;background:rgba(233,180,76,.1);border:1px solid var(--ln2)}
+.rb b{display:block;font:17px var(--mo);color:var(--go)}.rb span{font:9px var(--mo);color:var(--di)}
+.ing{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--ln);font-size:13.5px;cursor:pointer}.ing:last-child{border:0}.ing b{font-family:var(--mo);color:var(--go);white-space:nowrap}
+.st{list-style:none;margin:0;padding:0;counter-reset:s}.st li{counter-increment:s;display:flex;gap:9px;padding:6px 0;font-size:13.5px;line-height:1.55}
+.st li:before{content:counter(s);flex:none;width:21px;height:21px;border-radius:7px;background:rgba(233,180,76,.16);color:var(--go);font:11px/21px var(--mo);text-align:center;margin-top:2px}
+.ov{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}.ov.on{display:flex}
+.oh{flex:none;display:flex;align-items:center;gap:9px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;border-bottom:1px solid var(--ln)}
+.oh b{flex:1;font-family:var(--dp);font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ob{flex:1;overflow-y:auto;padding:13px 12px 34px}
+.of{flex:none;display:flex;gap:7px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ln)}.of .btn{flex:1}
+.rd p{margin:0 0 9px;line-height:1.65;font-size:13px}.rd ul,.rd ol{margin:0 0 10px;padding-left:18px;line-height:1.6;font-size:13px}.rd li{margin-bottom:4px}
+.rd h4{font-size:13px;margin:12px 0 6px;color:var(--go)}
+.acc{border:1px solid var(--ln);border-radius:14px;background:var(--s1);margin-bottom:8px;overflow:hidden}
+.acc>button{width:100%;display:flex;gap:9px;align-items:center;text-align:left;padding:12px;border:0;background:none;color:var(--tx);font:700 13.5px var(--bd);cursor:pointer}
+.acc>button em{font-style:normal;font-size:16px}
+.acc .bd{display:none;padding:0 13px 12px}.acc.on .bd{display:block}
+.gl{display:flex;gap:11px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--ln);background:var(--s1);margin-bottom:8px}
+.gl svg,.gl img{width:54px;height:66px;flex:none;color:var(--go);object-fit:contain;border-radius:8px}
+.gl b{display:block;font-size:13.5px}.gl p{margin:3px 0 0;font-size:11.5px;color:var(--mu);line-height:1.45}
+.gl .v{font:11px var(--mo);color:var(--go)}
+.ck{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--ln);font-size:13px;line-height:1.5}
+.tk{flex:none;width:22px;height:22px;border-radius:7px;border:1.6px solid var(--ln2);background:none;color:transparent;cursor:pointer;font-size:12px;padding:0}
+.tk.on{background:var(--ok);border-color:transparent;color:#0F1A0F}.ck.dn span{color:var(--di);text-decoration:line-through}
+.qo{display:block;width:100%;text-align:left;padding:11px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:13.5px var(--bd);cursor:pointer;margin-bottom:7px}
+.qo.rt{border-color:var(--ok);background:rgba(111,191,115,.14)}.qo.wr{border-color:var(--bad);background:rgba(217,88,79,.14)}
+.tm{font:50px var(--mo);text-align:center;color:var(--go);line-height:1}
+.br{height:7px;border-radius:99px;background:var(--s3);overflow:hidden;margin:11px 0}.br i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--go),var(--bad))}
+.irow{display:grid;grid-template-columns:1fr 42px 42px 42px 46px 28px;gap:5px;margin-bottom:6px}
+.irow input{padding:8px 4px;font-size:12px;text-align:center}.irow input:first-child{text-align:left}
+.irow button{border:1px solid var(--ln);background:var(--s1);color:var(--bad);border-radius:9px;cursor:pointer;padding:0}
+.em2{text-align:center;padding:24px 16px;color:var(--di);border:1px dashed var(--ln2);border-radius:14px;font-size:12.5px}
+#tst{position:absolute;left:12px;right:12px;bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:90;padding:11px;border-radius:13px;border:1px solid var(--ln2);background:var(--s3);font-size:12.5px;display:none}#tst.on{display:block}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--ca);border-radius:9px}
+</style></head><body>
+<div id="app">
+<div class="hd"><b>Круассан · Бариста</b><button class="chip" id="syn" data-a="sync">данные…</button><button class="ib" id="lock" data-a="lock">🔒</button><button class="ib" data-a="set">⚙</button></div>
+<div class="vw" id="vw"><div class="sc on" id="sc-ttk"></div><div class="sc" id="sc-shelf"></div><div class="sc" id="sc-glass"></div><div class="sc" id="sc-std"></div></div>
+<div class="tb" id="tb"></div>
+<div class="ov" id="ov"><div class="oh"><button class="ib" data-a="back">‹</button><b id="ovt">—</b></div><div class="ob" id="ovb"></div><div class="of" id="ovf"></div></div>
+<div id="tst"></div></div>
+<script>
+(function(){"use strict";
+function $(i){return document.getElementById(i)}
+function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function tr(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'')}
+function nm(v){if(v==null)return null;var n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(n)?null:n}
+function n1(v){return String(Math.round(v*100)/100).replace('.',',')}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'')}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function hash(s){var x=5381,i;for(i=0;i<s.length;i++)x=((x*33)^s.charCodeAt(i))>>>0;return x}
+function dt(t){var d=new Date(t),p=function(x){return x<10?'0'+x:''+x};return p(d.getDate())+'.'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function ago(t){if(!t)return 'нет данных';var s=(Date.now()-t)/1000;if(s<60)return 'только что';if(s<3600)return Math.floor(s/60)+' мин назад';if(s<86400)return Math.floor(s/3600)+' ч назад';return Math.floor(s/86400)+' д назад'}
+var CK=[['ng','НГ спешл','🎄'],['classic','Кофе классика','☕'],['signature','Кофе авторский','✨'],['cold','Холодный кофе','🧊'],['noncoffee','Какао и матча','🍫'],['lemonade','Лимонады','🍋'],['shake','Милкшейки','🥤'],['tea','Чаи авторские','🍵'],['tealeaf','Чай листовой','🫖'],['warm','Согревающие','🔥'],['alco','Коктейли алко','🍸'],['noalco','Коктейли б/а','🍹'],['pf','П/Ф заготовки','🧪'],['takeout','Вынос','🥡']],CL={},CE={};
+CK.forEach(function(c){CL[c[0]]=c[1];CE[c[0]]=c[2]});
+var R={i:15,o:30,t:25,tol:.1};
+var SVG={cup:'<path d="M14 26h30l-4 26H18z"/><path d="M44 32h6a6 6 0 0 1 0 12h-5"/><path d="M10 56h38"/>',
+mug:'<path d="M16 22h26v34H16z"/><path d="M42 29h7a7 7 0 0 1 0 14h-7"/>',
+irish:'<path d="M18 16h24l-3 28H21z"/><path d="M42 22h6a5 5 0 0 1 0 10h-5"/><path d="M30 44v14"/><path d="M20 60h20"/>',
+rocks:'<path d="M15 30h30l-3 26H18z"/><path d="M15 38h30"/>',
+carafe:'<path d="M25 14h10v9l7 11v22H18V34l7-11z"/><path d="M35 26h7"/>',
+high:'<path d="M19 12h22l-3 48H22z"/>',
+pot:'<path d="M16 34h26a10 10 0 0 1 0 20H16a10 10 0 0 1 0-20z"/><path d="M42 38l9-7"/><path d="M22 34l4-7h10l4 7"/><path d="M27 23h8"/>',
+press:'<path d="M18 24h24v34H18z"/><path d="M30 10v14"/><path d="M22 10h16"/><path d="M18 33h24"/>',
+beer:'<path d="M17 12h26l-5 48H22z"/>',
+wine:'<path d="M18 14h24c0 17-6 24-12 24s-12-7-12-24z"/><path d="M30 38v18"/><path d="M20 58h20"/>',
+flute:'<path d="M24 10h12l-2 28h-8z"/><path d="M30 38v18"/><path d="M22 58h16"/>',
+shot:'<path d="M22 32h16l-3 24H25z"/>',
+pet:'<path d="M18 16h24l-4 44H22z"/><path d="M17 16h26"/>'};
+var GLASS=[['Чашка 180 мл',180,'cup','эспрессо, американо S, капучино S, флэт уайт'],['Чашка 330 мл',330,'cup','американо M, капучино M, матча латте'],['Кружка 300 мл',300,'mug','латте, раф, какао, глинтвейн на сидре, пунш ягодный, пунш манго-ананас'],['Бокал айриш 260 мл',260,'irish','глинтвейн классический (алко и б/а), кэдберри кофе, яблочный грог, пунш апельсиновый'],['Рокс 350 мл',350,'rocks','виски, виски-кола, ром, раф малина-свёкла, раф халва, латте рождественский, какао с маршмеллоу, виолет брамбл'],['Графин 250 мл',250,'carafe','милкшейк'],['Хайбол 295 мл',295,'high','прохладительные напитки, свежевыжатый сок, вода'],['Хайбол 370 мл',370,'high','джин-тоник б/а, том коллинс'],['Хайбол 470 мл',470,'high','хуго, мохито, джин-тоник, лимонады, бамбл, эспрессо-тоник'],['Чайник заварочный 400–500 мл',500,'pot','чай листовой'],['Френч-пресс / чайник 600 мл',600,'press','витаминные и авторские чаи M'],['Бокал пивной 570 мл',570,'beer','пиво'],['Бокал для вина 400 мл',400,'wine','вино тихое, сидр, медовуха, мартини, фиеро-тоник, апероль спритц, хуго'],['Флюте 200 мл',200,'flute','вино игристое, кир рояль'],['Рюмка дегустационная 100 мл',100,'shot','ликёр Моцарт, коньяк, текила, джин'],['Рюмка 60 мл',60,'shot','водка, ликёр Ягермейстер'],['Стакан PET / ПЭТ',0,'pet','вынос: кофе, лимонады, милкшейки, коктейли']];
+var STD=[
+['🧰','Рабочее место и инвентарь','<p>Всё нужное — под рукой: кофемолка рядом с весами, нокбокс у кофемашины, темпер на темперовочном мате. При темперовке холдер ставится на мат — это даёт стабильность нажатия и ровную экстракцию.</p><h4>Минимальный набор на кафе</h4><ul><li>2 питчера по 100 мл</li><li>2 питчера по 350 мл</li><li>2 питчера по 600 мл</li><li>2 весов, 1 темпер, 1 темперовочный мат</li></ul><p>Для разных объёмов напитков — разные питчеры. В начале смены проверяем запас: молоко, сиропы, сливки, стаканы, салфетки, ложки.</p>'],
+['🧽','Чистота, тряпки, нокбокс','<ul><li><b>Чёрная</b> тряпка — рабочие поверхности.</li><li><b>Серая</b> — форсунка (паровик).</li><li>Тряпки всегда чистые и влажные, промываются с моющим средством <b>не реже 1 раза в час</b>.</li><li>Щётка — для уплотнителей группы.</li><li>Нокбокс используется постоянно, таблетка удаляется сразу.</li></ul><p>Чистота поддерживается непрерывно: остатки кофе и масла портят вкус следующей чашки.</p>'],
+['🏷','Хранение и маркировка','<ul><li>Всё сырьё храним и маркируем по указаниям производителя.</li><li>Молоко — холодильник <b>+2…+6 °C</b>: это и безопасность, и лучшее взбивание.</li><li>Растительное молоко после вскрытия — <b>2–3 суток</b>, дата вскрытия клеится на бутылку.</li><li>Заводские маркировки сохраняются до конца использования продукта.</li><li>Заготовки (п/ф) маркируются датой и временем приготовления.</li></ul><p>Конкретные сроки по каждому продукту — во вкладке «Сроки», там же таймер «годен до».</p>'],
+['⚖️','Факторы вкуса эспрессо','<ul><li><b>Зерно:</b> 100% арабика, Бразилия + Эфиопия. Шоколад, карамель, кислотность зелёного яблока в послевкусии.</li><li><b>Чистота оборудования:</b> масла и старый помол искажают вкус.</li><li><b>Давление:</b> 8,2–9 бар. <b>Температура воды:</b> 92–93 °C.</li><li><b>Доза:</b> 15 г, допуск <b>±0,1 г</b>.</li><li><b>Распределение и темперовка:</b> разбить комки, разровнять, утрамбовать ровно.</li><li><b>Время:</b> 25 с, допуск <b>±0,1 с</b>. <b>Выход:</b> 30 г, допуск <b>±0,1 г</b>.</li></ul><div class="nt">Работа без весов запрещена. Погрешность даже 0,1 г меняет вкус.</div>'],
+['☕','Приготовление эспрессо: шаги','<ol><li>Вынуть холдер из группы — он должен быть горячим.</li><li>Салфеткой насухо очистить корзину от остатков кофе.</li><li>Затарить холдер на весах, намолоть кофе.</li><li>Довести вес до 15 г: лишнее убрать ложкой, недостаток добавить.</li><li>Разровнять, разбить комки, темперовать ровно.</li><li>Затарить стаканчик на весах.</li><li>Сделать предпролив группы (смыть остатки и масла с сетки).</li><li>Вставить холдер, одновременно запустить пролив и таймер.</li><li>Остановить пролив на <b>30 г</b> за <b>25 с</b> (допуск ±0,1).</li></ol>'],
+['💪','Темперовка','<ul><li>Разровнять кофе до прессования — иначе каналы и неравномерная экстракция.</li><li>Таблетка одинаковой толщины по всей площади.</li><li>Темпер держать <b>центральной частью ладони</b>, руку выпрямить в локте, давить <b>силой плечевого сустава</b>.</li><li>Темпер по диаметру корзины.</li></ul><p>Неправильная постановка кисти — боли в суставе к концу смены.</p>'],
+['🔬','Экстракция: недо и пере','<p>Экстракция — извлечение растворимых веществ. Влияют температура (90–95 °C), время (20–35 с), давление (8,5–9 бар): чем больше — тем сильнее экстракция.</p><h4>Недоэкстракция</h4><ul><li>Мало сладости</li><li>Травянистые, овощные ноты</li><li>Агрессивная кислотность</li><li>Вязкость</li></ul><h4>Переэкстракция</h4><ul><li>Таблеточная горечь</li><li>Сухость</li><li>Некачественное тело</li></ul>'],
+['🥛','Молоко и латте-арт','<ul><li>Молоко занимает <b>30–50%</b> объёма питчера.</li><li>Отмеряем по весам, затарив питчер, строго по ТТК. Остаток — <b>не более 10–15 мл</b>.</li></ul><h4>Взбивание</h4><ol><li>Продуть паровик.</li><li>Разделить питчер на 4 четверти, паровик под <b>45°</b> в середину верхней четверти.</li><li>Впустить воздух резким потоком — расширение.</li><li>Погружение <b>1–1,5 см</b>, молоко вращается по стенкам.</li><li>Нагрев <b>60–65 °C</b>: ладони у дна горячо — убрать руку, через 1–2 с выключить пар.</li><li>Протереть серой тряпкой и продуть форсунку.</li></ol><h4>Латте-арт</h4><p>Качество = контраст + симметрия + центр рисунка, по краю кольцо крема. Ошибки: льём слишком медленно (пена остаётся в питчере) или поднимаем питчер слишком высоко (молоко «тонет», рисунка нет).</p>'],
+['⚙️','Помол и кофемолка','<p>Плоские жернова, ≈1600 об/мин, ресурс <b>590 кг</b>, помол «по требованию» прямо в холдер, дозировка таймером. Сводим жернова — мельче, разводим — крупнее.</p><h4>Настройка</h4><ul><li>30 г за <b>30 с</b> → помол крупнее на 1 деление (<b>Coarse</b>).</li><li>30 г за <b>20 с</b> → помол мельче на 1 деление (<b>Fine</b>).</li><li>После изменения помола следующую порцию <b>выбросить</b>.</li><li>Проверять помол с каждой порции эспрессо.</li></ul><h4>Время намала → вес</h4><ul><li>0,1 с ≈ 0,1 г</li><li>0,2 с ≈ 0,2–0,3 г</li><li>0,3 с ≈ 0,5 г</li></ul><h4>Заклинили жернова</h4><ol><li>Пометить текущую величину помола.</li><li>Подставить стаканчик под тракт или сдвинуть кофемолку к нокбоксу.</li><li>Двойной помол, двигать в Coarse, пока жернова не сработают.</li><li>Вернуть в Fine на отмеченную величину.</li></ol>'],
+['⚖️','Весы','<ul><li>Взвешиваем и молотый кофе, и готовый эспрессо.</li><li>Функции: вес, тара, таймер, автоотключение.</li><li>Беречь от ударов и воды.</li><li><b>Запрещено хранить весы под кофемашиной.</b></li><li>Следить за зарядом и чистотой платформы.</li></ul>'],
+['🧼','Чистка кофемашины (ежедневно)','<ol><li>Щёткой очистить уплотнительные резинки.</li><li>Вставить слепой фильтр вместо обычной корзины.</li><li>Засыпать <b>2 г</b> средства («Хеап» / «СР») по весам.</li><li>Вставить холдер в группу.</li><li>Пролив <b>3–5 с</b>, выключить.</li><li>Пауза <b>1–2 мин</b> — замачивание, масла растворяются.</li><li>Повторить <b>7–9 раз</b>, не вынимая холдер, перерыв 5–7 с.</li><li>Вынуть холдер, включить пролив.</li><li>Вставить холдер без средства, пролив <b>2–3 раза</b>.</li><li>Вынуть холдер.</li><li>Рабочие холдеры и сетки замочить: 2 г средства + горячая вода, до ручки холдера.</li><li>Проводится <b>ежедневно в конце рабочего дня</b>.</li></ol><p>Форсунки продувать до и после каждого взбивания.</p>'],
+['🚿','Мытьё и дезинфекция инвентаря','<ol><li>Механическая очистка: убрать лёд, фрукты, остатки сиропов и сливок.</li><li>Мытьё: вода <b>не ниже 45 °C</b>, средство <b>91N</b>, щётки/губки, отдельно носики дозаторов и питчеров, стыки ножей, резьбу соусников.</li><li>Ополаскивание проточной водой <b>не ниже 65 °C</b>.</li><li>Дезинфекция <b>78 Бентус Про</b> строго по инструкции: концентрация, температура, экспозиция. Нельзя погрузить — распылить или протереть.</li><li>Финальное ополаскивание тёплой проточной водой.</li><li>Сушка на решётчатых полках вертикально или на боку, не стопкой.</li><li>Убрать в защищённое от пыли место.</li></ol>'],
+['🧊','Оборудование','<h4>Холодильник и морозильник</h4><ul><li>Отключить от сети, наледь оттаять (без острых предметов).</li><li>Тёплый моющий раствор: поверхности, полки, ящики, уплотнители.</li><li>Дезинфекция 78 Бентус Про по экспозиции, смыть, высушить, проверить разводы.</li></ul><h4>Миксер и соковыжималка</h4><ul><li>Отключить, снять съёмные части, промыть 91N.</li><li>Корпус протереть влажной тканью с мягким дезсредством.</li><li><b>Не погружать аппарат и не мыть под струёй</b> — влага попадёт в мотор.</li><li>Без абразивов, хлора, кислот и растворителей.</li></ul><h4>Льдогенератор</h4><ul><li>Отключить от сети и слива, вылить лёд из бункера.</li><li>Снять совок, бункер, трубки — замочить в моющем растворе.</li><li>Очистить испаритель и змеевики (накипь и осадок).</li><li>Обработать 91N все поверхности контакта со льдом и водой, <b>10–15 мин</b>, смыть.</li><li>Запустить полный цикл, <b>первый лёд утилизировать</b>.</li></ul>'],
+['🍷','Алкоголь и подача','<h4>Крепкий</h4><ul><li>Водка — спирт и подготовленная вода.</li><li>Коньяк — перегонка вина, выдержка 2–5 лет, <b>42–45°</b>.</li><li>Виски — 8 этапов, дубовые бочки, <b>40–50%</b>.</li><li>Текила — голубая агава, <b>38–40°</b>.</li><li>Джин — можжевельник, <b>37–50%</b>.</li><li>Ром — <b>40–70%</b>.</li></ul><h4>Вино</h4><p>Вермут — ароматизированное вино с полынью и травами. Красное 12–15%: вишня, ежевика, слива, перец, кожа, табак. Белое — сухое, полусухое, полусладкое, сладкое, игристое.</p><h4>Температуры подачи</h4><ul><li>Красные лёгкие и молодые — <b>12–16 °C</b></li><li>Выдержанные и полные красные — <b>16–18 °C</b></li><li>Белые лёгкие минеральные — <b>8–10 °C</b></li><li>Белые ароматные — <b>10–12 °C</b></li><li>Белые выдержанные в дубе — <b>12–14 °C</b></li></ul>'],
+['🌍','Кофе: страна, обработка, обжарка','<h4>Регионы</h4><ul><li><b>Африка</b> (Эфиопия, Кения, Танзания): высокогорье, вулканические почвы → яркая кислотность, жасмин, роза, тропические фрукты, черника, цитрус.</li><li><b>Азия</b> (Индонезия, Индия, Вьетнам): муссоны и влажность → плотное тяжёлое тело, землистые, древесные, табачные, корица, мускат.</li><li><b>Америка</b> (Бразилия, Колумбия, Гватемала, Коста-Рика): фрукты и шоколад, мягкое послевкусие, средняя кислотность.</li></ul><h4>Обработки</h4><ul><li><b>Натуральная</b> — сушка целиком недели, лёгкая ферментация, больше сладости и ягодности.</li><li><b>Мытая</b> — мякоть снимают, ферментация в воде, промывка и сушка: чистая чашка, яркая кислотность.</li><li><b>Хани</b> — часть клейковины остаётся: медовый цвет, сладость, сиропная текстура.</li></ul><h4>Обжарка</h4><ol><li>Подготовка и сортировка зелёного зерна.</li><li>Сушка — удаление влаги.</li><li>Жёлтая фаза — карамелизация и реакции Майяра.</li><li>Первый крэк <b>180–200 °C</b> — выход CO₂, хлопок.</li><li>Развитие аромата — шоколад, орех, карамель, кислотность падает.</li><li>Второй крэк <b>220–230 °C</b> — масла, дым, горечь.</li><li>Резкое охлаждение воздухом или водой.</li></ol>'],
+['👅','Тело и дегустация','<p><b>Тело</b> — насыщенность и текстура напитка: лёгкое (Эфиопия), среднее (Центральная Америка), плотное (эспрессо-смеси, Индонезия). Оценивается интенсивность и качество ощущений.</p><h4>Порядок дегустации</h4><ol><li>Аромат — первое впечатление.</li><li>Кислотность — высокая даёт остроту, низкая — тусклый шоколад.</li><li>Плотность — от воды до мёда и патоки.</li><li>Вкусовые ноты — жидкость должна коснуться всего языка.</li><li>Послевкусие — длительное и приятное, без неприятной горечи.</li></ol><p><b>Баланс</b> — гармония кислотности, горечи и сладости, а не равные доли.</p>'],
+['✅','Контроль','<ul><li>Менеджер кафе / старший смены — <b>ежедневный</b> контроль соблюдения стандарта, обратная связь по итогам смены.</li><li>При отклонениях — поддерживающее или коррекционное обучение, беседа.</li><li>При жалобе гостя — расследование, чек-лист проверки, служебная записка, решение о демотивации.</li><li>Актуализация документа — 1 раз в год.</li></ul>'],
+['📖','Термины','<ul><li><b>Варочная группа</b> — узел, куда ставится холдер; латунь, держит температуру. Не гонять одну группу постоянно: разная накипь → разная скорость.</li><li><b>Холдер (портафильтр)</b> — съёмная ручка с корзиной.</li><li><b>Дисперсионная сетка</b> — равномерно распределяет воду по таблетке.</li><li><b>Корзина</b> — перфорированная ёмкость под порцию кофе.</li><li><b>Слепой фильтр</b> — без отверстий, для чистки.</li><li><b>Нокбокс</b> — отверстие с баком для таблетки.</li><li><b>Темпер / мат</b> — пресс и коврик для темперовки.</li><li><b>Экстракция</b> — извлечение растворимых веществ и их %.</li><li><b>Питчер</b> — кувшин для взбивания молока.</li><li><b>Латте-арт</b> — рисунок молоком на напитке.</li><li><b>П/Ф</b> — полуфабрикат: сироп, настой, концентрат, взбитые сливки.</li><li><b>Прц</b> — порция эспрессо: 1 = 30 г, 0,5 = 15 г.</li></ul>']];
+var QUIZ=[['Рабочий рецепт эспрессо?',['18→36 за 30 с','15→30 за 25 с','14→40 за 20 с'],1,'Допуск ±0,1 по входу, выходу и времени.'],['Пролив 30 секунд — что делать?',['Уменьшить дозу','+1 деление Coarse','−1 деление Fine'],1,'Частицы слишком мелкие, воде тяжело.'],['Температура молока',['50–55','60–65','70–75'],1,'Ладони горячо — через 1–2 с выключить пар.'],['Тряпка для форсунки',['Чёрная','Серая','Любая'],1,'Чёрная — поверхности.'],['Средства в слепой фильтр',['0,5 г','2 г','на глаз'],1,'7–9 циклов, ежедневно в конце дня.'],['Молоко в питчере',['10–20%','30–50%','полный'],1,'Иначе не погрузить паровик или перельётся.'],['Где нельзя хранить весы',['На мате','Под кофемашиной','В ящике'],1,'Удары и вода.'],['Остаток молока после напитка',['0 мл','не более 10–15 мл','50 мл'],1,'Отмеряем по весам по ТТК.']];
+var CHK={o:['Запас: молоко, сливки, сиропы, стаканы, салфетки','Маркировка и даты вскрытия','Молоко +2…+6 °C','Инвентарь: 2×100, 2×350, 2×600, 2 весов, темпер, мат','Тряпки чистые и влажные','Помол: 15→30 за 25 с, первую порцию выбросить','Прогреть группы и чашки, предпролив','П/Ф: настои, сиропы, анчан — сроки и маркировка','Лёд, весы заряжены'],c:['Чистка группы: 2 г, 7–9 циклов','Замочить холдеры и сетки','Продуть и протереть форсунки','Мытьё 91N ≥45 °C, ополаскивание ≥65 °C, 78 Бентус Про','Сушка вертикально, не стопкой','Миксер и соковыжималка','Сырьё убрать и промаркировать','Кример и сливки п/ф — в холодильник','Поверхности, нокбокс, передать смену']};
+var KEY='kkbar9',MULT=1,curD=null,tint=null,tval=0,qz=null,busy=0;
+function fresh(){return{th:'dark',fs:'m',pin:'',src:[],iv:15,proxy:1,ttk:[],shelf:[],ph:{},fav:[],nt:{},opened:{},ck:{},best:0,last:0,ver:0,tab:'ttk',cat:'все',q:'',sq:'',scat:'Все',size:'s'}}
+var S=fresh();
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p)for(var k in fresh())if(p[k]!==undefined)S[k]=p[k]}}catch(x){}
+var ADM=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){tst('Память переполнена')}}
+function tst(m){var t=$('tst');t.innerHTML=m;t.className='on';clearTimeout(tst._t);tst._t=setTimeout(function(){t.className=''},3500)}
+function av(d){var r=[],K=['s','m','l'],i,j;for(i=0;i<3;i++){var h=d.o&&d.o[K[i]]!=null;for(j=0;j<d.g.length;j++)if(d.g[j][K[i]]!=null)h=1;if(h)r.push(K[i])}return r}
+function sl(k,d){return d&&d.labs&&d.labs[k]?d.labs[k]:(k==='s'?'S':k==='m'?'M':'L')}
+function qt(g,k){var v=g[k];if(v==null)return null;var m=v*MULT;return g.u==='прц'?n1(m)+' прц ('+n1(m*R.o)+' г)':n1(m)+' '+g.u}
+function find(id){var i;for(i=0;i<S.ttk.length;i++)if(S.ttk[i].id===id)return S.ttk[i];return null}
+function mark(t,q){if(!q)return e(t);var i=t.toLowerCase().indexOf(q.toLowerCase());if(i<0)return e(t);return e(t.substr(0,i))+'<span class="hl">'+e(t.substr(i,q.length))+'</span>'+e(t.substr(i+q.length))}
+function lifeMs(it){return (it.d||0)*864e5+(it.h||0)*36e5}
+function shf(id){var i;for(i=0;i<S.shelf.length;i++)if(S.shelf[i].id===id)return S.shelf[i];return null}
+function left(id){var it=shf(id);if(!it||!S.opened[id])return null;var ms=lifeMs(it);return ms?S.opened[id]+ms-Date.now():null}
+function leftTxt(ms){if(ms==null)return '';if(ms<0)return 'просрочено';var h=Math.floor(ms/36e5),d=Math.floor(h/24);return d>0?('осталось '+d+' д '+(h-d*24)+' ч'):('осталось '+h+' ч '+Math.floor((ms-h*36e5)/6e4)+' мин')}
+function expN(){var n=0,i;for(i=0;i<S.shelf.length;i++){var l=left(S.shelf[i].id);if(l!=null&&l<432e5)n++}return n}
+function tabs(){var t=[['ttk','ТТК','☕'],['shelf','Сроки','⏳'],['glass','Посуда','🥂'],['std','Стандарт','📚']],h='',i,n=expN();
+for(i=0;i<t.length;i++)h+='<button data-a="tab" data-v="'+t[i][0]+'"'+(S.tab===t[i][0]?' class="on"':'')+'><em>'+t[i][2]+'</em><span>'+t[i][1]+'</span>'+(t[i][0]==='shelf'&&n?'<i>'+n+'</i>':'')+'</button>';$('tb').innerHTML=h;
+$('lock').className='ib'+(ADM?' on':'');$('lock').innerHTML=ADM?'🔓':'🔒';
+$('syn').innerHTML=S.ttk.length?('обновлено '+ago(S.last)):'нет данных'}
+function tab(v){S.tab=v;save();qa('.sc').forEach(function(x){x.className='sc'});$('sc-'+v).className='sc on';tabs();$('vw').scrollTop=0}
+function ov(t,b,f){$('ovt').innerHTML=t;$('ovb').innerHTML=b;$('ovf').innerHTML=f||'';$('ovf').style.display=f?'flex':'none';$('ov').className='ov on';$('ovb').scrollTop=0}
+function back(){$('ov').className='ov'}
+function empty(){return '<div class="em2"><b>Данные не загружены</b><br><br>Админ: 🔒 → PIN → ⚙ → «Загрузить данные» (вставить блок) или «Источники» (ссылки на таблицу).<br><br><button class="btn sm go" data-a="lock">Войти как админ</button></div>'}
+function rTTK(){var q=tr(S.q),nq=norm(q),list=[],i,j,cnt={};
+if(!S.ttk.length){$('sc-ttk').innerHTML=empty();return}
+for(i=0;i<S.ttk.length;i++)cnt[S.ttk[i].c]=(cnt[S.ttk[i].c]||0)+1;
+for(i=0;i<S.ttk.length;i++){var d=S.ttk[i];
+if(S.cat==='fav'){if(S.fav.indexOf(d.id)<0)continue}else if(S.cat!=='все'&&d.c!==S.cat)continue;
+if(nq){var tx=d.n+' '+d.v+' '+d.t;for(j=0;j<d.g.length;j++)tx+=' '+d.g[j].n;if(norm(tx).indexOf(nq)<0)continue}
+list.push(d)}
+var h='<div class="sbox"><div class="srch"><span class="ic">⌕</span><input id="tq" type="search" placeholder="Напиток или ингредиент…" value="'+e(S.q)+'">'+(S.q?'<button class="cl" data-a="clr">✕</button>':'')+'</div><div class="chips" style="margin-top:7px;padding-bottom:2px"><button class="ch'+(S.cat==='все'?' on':'')+'" data-a="cat" data-v="все">все<i>'+S.ttk.length+'</i></button>';
+for(i=0;i<CK.length;i++){var c=CK[i];if(!cnt[c[0]])continue;h+='<button class="ch'+(S.cat===c[0]?' on':'')+'" data-a="cat" data-v="'+c[0]+'">'+c[2]+' '+c[1]+'<i>'+cnt[c[0]]+'</i></button>'}
+h+='<button class="ch'+(S.cat==='fav'?' on':'')+'" data-a="cat" data-v="fav">★<i>'+S.fav.length+'</i></button></div></div>';
+h+='<div class="sec"><h2>'+(q?'Найдено':(S.cat==='все'?'Все напитки':(CL[S.cat]||'Избранное')))+'</h2><span>'+list.length+' из '+S.ttk.length+'</span></div>';
+if(!list.length)h+='<div class="em2">Ничего не нашлось</div>';
+var last='';
+for(i=0;i<list.length;i++){var d2=list[i];
+if(S.cat==='все'&&!q&&d2.c!==last){last=d2.c;h+='<div class="sec"><h2>'+(CE[last]||'☕')+' '+(CL[last]||last)+'</h2><span>'+(cnt[last]||0)+'</span></div>'}
+var A=av(d2),sz=A.indexOf(S.size)>=0?S.size:(A[0]||'s'),o=d2.o?d2.o[sz]:null;
+h+='<div class="li" data-a="drink" data-v="'+d2.id+'"><span class="em">'+(CE[d2.c]||'☕')+'</span><span style="flex:1;min-width:0"><b>'+mark(d2.n,q)+(S.fav.indexOf(d2.id)>=0?' ★':'')+'</b><span class="mt">'+e(d2.v)+(A.length>1?' · '+A.length+' объёма':'')+'</span></span><span class="rt"><b>'+(o!=null?n1(o):'—')+'</b><span>'+e(d2.u)+'</span></span></div>'}
+if(ADM)h+='<button class="btn go bl" data-a="dnew">＋ Новая карта</button>';
+h+='<div class="nt" style="margin-top:10px">1 прц = '+R.o+' г эспрессо. Внутри карты: объёмы, ×2…×10, тап по ингредиенту — поиск по нему.'+(ADM?'':' Режим чтения: правки только у администратора.')+'</div>';
+$('sc-ttk').innerHTML=h;
+var t=$('tq');if(t)t.oninput=function(){var p=this.selectionStart;S.q=this.value;save();rTTK();var n=$('tq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}}}
+function drink(id){var d=find(id);if(!d)return;curD=id;
+var A=av(d),sz=A.indexOf(S.size)>=0?S.size:(A[0]||'s'),f=S.fav.indexOf(id)>=0,h='',j;
+h='<div class="cd"><p class="k">'+(CE[d.c]||'☕')+' '+e(CL[d.c]||d.c)+'</p><h2 style="font-family:var(--dp);font-size:21px;margin:0 0 7px">'+e(d.n)+'</h2><span class="pill go">'+e(d.v)+'</span><span class="pill">выход '+((d.o&&d.o[sz]!=null)?n1(d.o[sz]*MULT):'—')+' '+e(d.u)+'</span>';
+if(A.length>1){h+='<div class="seg" style="margin-top:10px">';for(j=0;j<A.length;j++)h+='<button data-a="dsz" data-v="'+A[j]+'"'+(A[j]===sz?' class="on"':'')+'>'+e(sl(A[j],d))+'</button>';h+='</div>'}
+h+='<div class="chips" style="margin-top:9px;padding-bottom:0">';var M=[1,2,3,5,10];
+for(j=0;j<M.length;j++)h+='<button class="ch lt'+(MULT===M[j]?' on':'')+'" data-a="mul" data-v="'+M[j]+'">×'+M[j]+'</button>';h+='</div></div>';
+h+='<div class="sec"><h2>Состав</h2><span>'+e(sl(sz,d))+(MULT>1?' ×'+MULT:'')+'</span></div><div class="cd">';
+for(j=0;j<d.g.length;j++)h+='<div class="ing" data-a="ing" data-v="'+e(d.g[j].n)+'"><span>'+e(d.g[j].n)+'</span><b>'+(qt(d.g[j],sz)||'—')+'</b></div>';
+h+='</div><div class="sec"><h2>Технология</h2></div><div class="cd"><ol class="st">';
+var st=(d.t||'').split('\n');for(j=0;j<st.length;j++)if(tr(st[j]))h+='<li><span>'+e(tr(st[j]))+'</span></li>';
+h+='</ol></div><div class="sec"><h2>Моя заметка</h2></div><div class="cd"><textarea id="dn">'+e(S.nt[id]||'')+'</textarea><button class="btn sm" style="margin-top:9px" data-a="sn" data-v="'+id+'">Сохранить</button></div>';
+var ft='<button class="btn" data-a="fav" data-v="'+id+'">'+(f?'★ Убрать':'☆ В избранное')+'</button><button class="btn go" data-a="cp" data-v="'+id+'">Копировать</button>';
+if(ADM)ft='<button class="btn" data-a="dedit" data-v="'+id+'">Изменить</button><button class="btn dg" data-a="ddel" data-v="'+id+'">Удалить</button><button class="btn go" data-a="cp" data-v="'+id+'">Копировать</button>';
+ov(d.n,h,ft)}
+function irow(g){g=g||{};return '<div class="irow"><input class="i-n" placeholder="ингредиент" value="'+e(g.n||'')+'"><input class="i-s" value="'+(g.s!=null?g.s:'')+'"><input class="i-m" value="'+(g.m!=null?g.m:'')+'"><input class="i-l" value="'+(g.l!=null?g.l:'')+'"><input class="i-u" value="'+e(g.u||'мл')+'"><button data-a="ird">✕</button></div>'}
+function dedit(id){if(!ADM)return;var d=id?find(id):null,o=(d&&d.o)||{},gs=(d&&d.g)||[{u:'мл'},{u:'мл'}],lb=(d&&d.labs)||{},h='',i;
+h='<div class="fl"><label class="lb">Название</label><input id="eN" value="'+e(d?d.n:'')+'"></div><div class="g2"><div class="fl"><label class="lb">Категория</label><select id="eC">';
+for(i=0;i<CK.length;i++)h+='<option value="'+CK[i][0]+'"'+(d&&d.c===CK[i][0]?' selected':'')+'>'+CK[i][1]+'</option>';
+h+='</select></div><div class="fl"><label class="lb">Ед. выхода</label><input id="eU" value="'+e(d?d.u:'мл')+'"></div></div>';
+h+='<div class="fl"><label class="lb">Посуда</label><input id="eV" value="'+e(d?d.v:'')+'"></div>';
+h+='<div class="fl"><label class="lb">Названия объёмов</label><div class="g3"><input id="lS" placeholder="0,2" value="'+e(lb.s||'')+'"><input id="lM" placeholder="0,3" value="'+e(lb.m||'')+'"><input id="lL" placeholder="0,6" value="'+e(lb.l||'')+'"></div></div>';
+h+='<div class="fl"><label class="lb">Выход по объёмам</label><div class="g3"><input id="oS" value="'+(o.s!=null?o.s:'')+'"><input id="oM" value="'+(o.m!=null?o.m:'')+'"><input id="oL" value="'+(o.l!=null?o.l:'')+'"></div></div>';
+h+='<label class="lb">Ингредиенты · объём 1 · 2 · 3 · ед</label><div id="irs">';
+for(i=0;i<gs.length;i++)h+=irow(gs[i]);
+h+='</div><button class="btn sm bl" data-a="ira" style="margin-bottom:10px">＋ ингредиент</button><div class="fl"><label class="lb">Технология (шаг с новой строки)</label><textarea id="eT" style="min-height:110px">'+e(d?d.t:'')+'</textarea></div>';
+ov(d?'Изменить карту':'Новая карта',h,'<button class="btn" data-a="back">Отмена</button><button class="btn go" data-a="dsave" data-v="'+(id||'')+'">Сохранить</button>')}
+function dsave(id){var n0=tr($('eN').value);if(!n0){tst('Введи название');return}
+var rows=qa('#irs .irow'),gs=[],i;
+for(i=0;i<rows.length;i++){var r=rows[i],nn=tr(r.querySelector('.i-n').value);if(!nn)continue;
+var g={n:nn,u:tr(r.querySelector('.i-u').value)||'мл'},a=nm(r.querySelector('.i-s').value),b=nm(r.querySelector('.i-m').value),c=nm(r.querySelector('.i-l').value);
+if(a!=null)g.s=a;if(b!=null)g.m=b;if(c!=null)g.l=c;gs.push(g)}
+if(!gs.length){tst('Добавь ингредиент');return}
+var o={},x=nm($('oS').value),y=nm($('oM').value),z=nm($('oL').value);
+if(x!=null)o.s=x;if(y!=null)o.m=y;if(z!=null)o.l=z;
+var lb={},p=tr($('lS').value),q=tr($('lM').value),v=tr($('lL').value);
+if(p)lb.s=p;if(q)lb.m=q;if(v)lb.l=v;if(!p&&!q&&!v)lb.s='стандарт';
+var tt=[],k=1,L=$('eT').value.split('\n');
+for(i=0;i<L.length;i++){var s=tr(L[i]);if(s){tt.push(s.replace(/^\d+\.\s*/,''));k++}}
+var obj={id:id||uid(),n:n0,c:$('eC').value,v:tr($('eV').value)||'—',u:tr($('eU').value)||'мл',o:o,g:gs,labs:lb,t:tt.join('\n')};
+var f=0;for(i=0;i<S.ttk.length;i++)if(S.ttk[i].id===id){S.ttk[i]=obj;f=1}
+if(!f)S.ttk.push(obj);
+save();rTTK();back();tst('Сохранено. Не забудь выгрузить обновление')}
+function rShelf(){if(!S.shelf.length){$('sc-shelf').innerHTML=empty();return}
+var q=tr(S.sq),nq=norm(q),cats=['Все'],i,h='';
+for(i=0;i<S.shelf.length;i++)if(cats.indexOf(S.shelf[i].cat)<0)cats.push(S.shelf[i].cat);
+h='<div class="sbox"><div class="srch"><span class="ic">⌕</span><input id="sq2" type="search" placeholder="Сырьё или заготовка…" value="'+e(S.sq)+'">'+(S.sq?'<button class="cl" data-a="sclr">✕</button>':'')+'</div><div class="chips" style="margin-top:7px;padding-bottom:2px">';
+for(i=0;i<cats.length;i++)h+='<button class="ch'+(S.scat===cats[i]?' on':'')+'" data-a="scat" data-v="'+e(cats[i])+'">'+e(cats[i])+'</button>';h+='</div></div>';
+var L=[];for(i=0;i<S.shelf.length;i++){var it=S.shelf[i];
+if(S.scat!=='Все'&&it.cat!==S.scat)continue;
+if(nq&&norm(it.n+' '+it.cat+' '+it.cond+' '+it.opened).indexOf(nq)<0)continue;L.push(it)}
+L.sort(function(a,b){var x=left(a.id),y=left(b.id);if(x!=null&&y!=null)return x-y;if(x!=null)return -1;if(y!=null)return 1;return a.n.localeCompare(b.n,'ru')});
+h+='<div class="cd" style="padding:11px"><p class="mu" style="font-size:12px;margin:0 0 9px">«Открыл» — считаю «годен до» и подсвечиваю просрочку. Месяцы считаю как 30 дней. Отметки личные, у каждого свои.</p>'+(ADM?'<div class="row"><button class="btn sm go" data-a="snew">＋ Запись</button></div>':'')+'</div>';
+h+='<div class="sec"><h2>Сроки</h2><span>'+L.length+' из '+S.shelf.length+'</span></div>';
+if(!L.length)h+='<div class="em2">Ничего не нашлось</div>';
+for(i=0;i<L.length;i++){var t=L[i],l=left(t.id),ms=lifeMs(t);
+var st=l==null?'':(l<0?'<span class="pill bad">просрочено</span>':l<432e5?'<span class="pill go">'+leftTxt(l)+'</span>':'<span class="pill ok">'+leftTxt(l)+'</span>');
+h+='<div class="li'+(l!=null&&l<0?' exp':'')+'" data-a="sview" data-v="'+t.id+'"><span class="em">⏳</span><span style="flex:1;min-width:0"><b>'+mark(t.n,q)+'</b><span class="mt">'+e(t.cat)+' · '+e(t.opened)+'</span><span style="display:block;margin-top:4px">'+st+'</span></span><span class="rt">'+(ms?'<button class="btn sm" data-a="sopen" data-v="'+t.id+'">'+(S.opened[t.id]?'Сброс':'Открыл')+'</button>':'')+'</span></div>'}
+$('sc-shelf').innerHTML=h;
+var s=$('sq2');if(s)s.oninput=function(){var p=this.selectionStart;S.sq=this.value;save();rShelf();var n=$('sq2');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}}}
+function sview(id){var it=shf(id);if(!it)return;var l=left(id),ms=lifeMs(it);
+var h='<div class="cd"><p class="k">'+e(it.cat)+'</p><h2 style="font-family:var(--dp);font-size:20px;margin:0 0 8px">'+e(it.n)+'</h2></div><div class="cd"><div class="kv"><span>условия</span><b>'+e(it.cond)+'</b></div><div class="kv"><span>закрытым</span><b>'+e(it.sealed)+'</b></div><div class="kv"><span>после вскрытия</span><b>'+e(it.opened)+'</b></div><div class="kv"><span>маркировка</span><b>'+e(it.mark)+'</b></div></div>';
+if(ms){if(S.opened[id])h+='<div class="cd"><div class="kv"><span>открыто</span><b>'+dt(S.opened[id])+'</b></div><div class="kv"><span>годен до</span><b>'+dt(S.opened[id]+ms)+'</b></div><div class="nt '+(l<0?'bad':l<432e5?'':'ok')+'" style="margin:10px 0 0"><b>'+leftTxt(l)+'</b></div></div>';
+else h+='<button class="btn go bl" data-a="sopen" data-v="'+id+'">Открыл сейчас</button>'}
+ov(it.n,h,(ADM?'<button class="btn dg" data-a="sdel" data-v="'+id+'">Удалить</button>':'')+'<button class="btn go" data-a="back">Готово</button>')}
+function snew(){if(!ADM)return;var cats=['Заготовки и п/ф','Сырьё','Молочка','Фрукты и зелень','Алкоголь','Вина','НГ спешл','Коктейли б/а','Регламент','Прочее'],h='',i;
+h='<div class="fl"><label class="lb">Наименование</label><input id="nN"></div><div class="fl"><label class="lb">Категория</label><select id="nCat">';
+for(i=0;i<cats.length;i++)h+='<option>'+cats[i]+'</option>';h+='</select></div>';
+h+='<div class="fl"><label class="lb">Условия</label><input id="nC" placeholder="+2…+6 °C, соусник"></div><div class="fl"><label class="lb">Срок после вскрытия</label><input id="nO" placeholder="48 часов"></div><div class="fl"><label class="lb">Маркировка</label><input id="nM" placeholder="дата и время приготовления"></div><div class="g2"><div class="fl"><label class="lb">дней</label><input id="nD" type="number" value="0"></div><div class="fl"><label class="lb">часов</label><input id="nH" type="number" value="0"></div></div>';
+ov('Новая запись',h,'<button class="btn" data-a="back">Отмена</button><button class="btn go" data-a="ssave">Сохранить</button>')}
+function rGlass(){var h='<div class="nt">Схемы посуды по стандарту. Админ может добавить реальное фото — оно попадёт в обновление для всех.</div>',i;
+for(i=0;i<GLASS.length;i++){var g=GLASS[i],ph=S.ph[g[0]];
+h+='<div class="gl">'+(ph?'<img src="'+ph+'" alt="">':'<svg viewBox="0 0 60 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">'+SVG[g[2]]+'</svg>')+'<span style="flex:1"><b>'+e(g[0])+'</b><p>'+e(g[3])+'</p>'+(ADM?'<button class="btn sm" style="margin-top:6px" data-a="ph" data-v="'+e(g[0])+'">Фото</button>':'')+'</span></div>'}
+$('sc-glass').innerHTML=h}
+function rStd(){var h='<div class="cd"><p class="k">рецепт эспрессо</p><div class="rc"><div class="rb"><b>'+n1(R.i)+'</b><span>г вход ±'+n1(R.tol)+'</span></div><div class="rb"><b>'+n1(R.o)+'</b><span>г выход ±'+n1(R.tol)+'</span></div><div class="rb"><b>'+n1(R.t)+'</b><span>сек ±'+n1(R.tol)+'</span></div></div><p class="mu" style="font-size:12px;margin:9px 0 0">Коэффициент 1:2. Вода 92–93 °C, давление 8,2–9 бар.</p></div>';
+h+='<div class="row" style="margin-bottom:10px"><button class="btn sm go" data-a="timer">⏱ Таймер</button><button class="btn sm" data-a="chk">✓ Чек-лист</button><button class="btn sm" data-a="quiz">? Экзамен</button></div>';
+for(var i=0;i<STD.length;i++)h+='<div class="acc" id="ac'+i+'"><button data-a="acc" data-v="'+i+'"><em>'+STD[i][0]+'</em><span style="flex:1">'+e(STD[i][1])+'</span><span class="di">▾</span></button><div class="bd rd">'+STD[i][2]+'</div></div>';
+$('sc-std').innerHTML=h}
+function timerView(){var h='<div class="cd"><p class="k">таймер эспрессо</p><div class="tm" id="tv">0.0</div><div class="br"><i id="tbar"></i></div><div class="row"><button class="btn go" style="flex:1" id="tbtn" data-a="ts">Старт</button><button class="btn" data-a="tr">Сброс</button></div><p class="mu" style="font-size:11.5px;margin:9px 0 0;text-align:center">Цель '+n1(R.o)+' г за '+n1(R.t)+' с ±'+n1(R.tol)+'</p></div>';
+h+='<div class="cd"><p class="k">калькулятор</p><div class="g2"><div class="fl"><label class="lb">вход, г</label><input id="ci" type="number" step="0.1" value="'+R.i+'"></div><div class="fl"><label class="lb">выход, г</label><input id="co" type="number" step="0.1" value="'+R.o+'"></div></div><div class="fl"><label class="lb">время, с</label><input id="ct" type="number" step="0.1" value="'+R.t+'"></div><div id="cr"></div></div>';
+ov('Инструменты',h,'<button class="btn go" data-a="back">Готово</button>');calc();
+['ci','co','ct'].forEach(function(x){var el=$(x);if(el)el.oninput=calc})}
+function calc(){var i=parseFloat($('ci').value),o=parseFloat($('co').value),t=parseFloat($('ct').value);
+if(isNaN(i)||isNaN(o)||isNaN(t)||i<=0){$('cr').innerHTML='';return}
+var ad=[],tone='ok';
+if(t>R.t+R.tol){ad.push('Медленно → <b>+1 деление Coarse</b>');tone='bad'}else if(t<R.t-R.tol){ad.push('Быстро → <b>−1 деление Fine</b>');tone='bad'}else ad.push('Время в допуске ±'+n1(R.tol)+' с.');
+if(Math.abs(i-R.i)>R.tol)ad.push('Доза вне допуска ±'+n1(R.tol)+' г.');
+if(Math.abs(o-R.o)>R.tol)ad.push('Выход вне допуска ±'+n1(R.tol)+' г.');
+$('cr').innerHTML='<div class="rc" style="margin-bottom:9px"><div class="rb"><b>1:'+n1(o/i)+'</b><span>коэф.</span></div><div class="rb"><b>'+(t-R.t>0?'+':'')+n1(t-R.t)+'</b><span>сек</span></div></div><div class="nt '+tone+'">'+ad.join('<br>')+'</div>'}
+function chkView(){var d=day(),st=S.ck[d]||{},h='';
+function blk(k,t){var a=CHK[k],dn=0,i,s='';for(i=0;i<a.length;i++)if(st[k+i])dn++;
+s+='<div class="sec"><h2>'+t+'</h2><span>'+dn+'/'+a.length+'</span></div><div class="cd">';
+for(i=0;i<a.length;i++){var on=!!st[k+i];s+='<div class="ck'+(on?' dn':'')+'"><button class="tk'+(on?' on':'')+'" data-a="ck" data-v="'+k+i+'" data-d="'+d+'">✓</button><span>'+e(a[i])+'</span></div>'}return s+'</div>'}
+ov('Чек-лист смены',h+blk('o','Открытие')+blk('c','Закрытие'),'<button class="btn" data-a="ckr" data-v="'+d+'">Сбросить день</button><button class="btn go" data-a="back">Готово</button>')}
+function quizView(){qz={i:0,r:0,a:0};ov('Экзамен',qh(),'<button class="btn go" data-a="back">Закрыть</button>')}
+function qh(){if(qz.i>=QUIZ.length){if(qz.r>S.best){S.best=qz.r;save()}
+return '<div class="cd" style="text-align:center"><p class="k">результат</p><div style="font-family:var(--dp);font-size:38px;color:var(--go)">'+qz.r+'/'+QUIZ.length+'</div><button class="btn go bl" style="margin-top:10px" data-a="qre">Заново</button></div><div class="nt ok">Лучший: '+S.best+'/'+QUIZ.length+'</div>'}
+var q=QUIZ[qz.i],h='<div class="cd"><p class="k">вопрос '+(qz.i+1)+' из '+QUIZ.length+'</p><h3 style="font-family:var(--dp);font-size:17px;margin:0 0 12px">'+e(q[0])+'</h3>',i;
+for(i=0;i<q[1].length;i++)h+='<button class="qo" data-a="qa" data-v="'+i+'">'+e(q[1][i])+'</button>';return h+'<div id="qx"></div></div>'}
+function lockView(){if(ADM){ov('Администратор','<div class="nt ok">Режим редактирования включён. Правки сохраняются в этом устройстве. Чтобы их увидели все — ⚙ → «Выгрузить обновление» и залей файл в источник.</div><button class="btn bl" data-a="lockoff">Выйти из режима админа</button>','<button class="btn go" data-a="back">Закрыть</button>');return}
+var h=S.pin?'<div class="fl"><label class="lb">PIN администратора</label><input id="pin" type="password" inputmode="numeric" placeholder="••••"></div>':'<div class="nt">Ты первый: задай PIN. Он открывает редактирование ТТК, сроков и фото посуды на этом устройстве. Остальные работают в режиме чтения.</div><div class="fl"><label class="lb">Новый PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="минимум 4 цифры"></div><div class="fl"><label class="lb">Повтори PIN</label><input id="pin2" type="password" inputmode="numeric"></div>';
+ov('Вход администратора',h,'<button class="btn" data-a="back">Отмена</button><button class="btn go" data-a="pinok">'+(S.pin?'Войти':'Задать PIN')+'</button>')}
+function settings(){var h='<div class="cd"><p class="k">режим</p><p class="mu" style="font-size:12.5px;margin:0 0 9px">'+(ADM?'🔓 Администратор: можно менять ТТК, сроки, фото.':'🔒 Чтение: данные менять нельзя.')+'</p><button class="btn sm bl" data-a="lock">'+(ADM?'Выйти из админа':'Войти как админ')+'</button></div>';
+h+='<div class="cd"><p class="k">вид</p><div class="fl"><label class="lb">тема</label><div class="seg"><button data-a="th" data-v="dark"'+(S.th==='dark'?' class="on"':'')+'>Тёмная</button><button data-a="th" data-v="light"'+(S.th==='light'?' class="on"':'')+'>Светлая</button></div></div><div class="fl"><label class="lb">шрифт</label><div class="seg"><button data-a="fs" data-v="s"'+(S.fs==='s'?' class="on"':'')+'>Мелкий</button><button data-a="fs" data-v="m"'+(S.fs==='m'?' class="on"':'')+'>Обычный</button><button data-a="fs" data-v="l"'+(S.fs==='l'?' class="on"':'')+'>Крупный</button></div></div></div>';
+h+='<div class="cd"><p class="k">данные</p><div class="kv"><span>карт ТТК</span><b>'+S.ttk.length+'</b></div><div class="kv"><span>сроков</span><b>'+S.shelf.length+'</b></div><div class="kv"><span>обновлено</span><b>'+ago(S.last)+'</b></div>';
+if(ADM)h+='<div class="row" style="margin-top:9px"><button class="btn sm go" data-a="load">Загрузить данные</button><button class="btn sm" data-a="src">Источники</button><button class="btn sm" data-a="pub">Выгрузить обновление</button></div>';
+h+='<div class="row" style="margin-top:7px"><button class="btn sm" data-a="sync">Обновить сейчас</button><button class="btn sm" data-a="exp">Бэкап</button><button class="btn sm" data-a="impf">Восстановить</button></div></div>';
+h+='<div class="nt">Автообновление: приложение проверяет источники при запуске и каждые '+S.iv+' мин. Данные приходят только из источника — локальные правки других пользователей ни на кого не влияют.</div>';
+ov('Настройки',h,'<button class="btn go" data-a="back">Готово</button>')}
+function srcView(){var h='<div class="nt">По одной ссылке на строку. Поддерживаются: <b>JSON</b> (файл из «Выгрузить обновление») и <b>CSV</b> опубликованного листа Google Sheets (Файл → Поделиться → Опубликовать в интернете → CSV).</div>';
+h+='<div class="fl"><label class="lb">ссылки</label><textarea id="src" style="min-height:110px;font-family:var(--mo);font-size:11px">'+e(S.src.join('\n'))+'</textarea></div>';
+h+='<div class="fl"><label class="lb">проверять каждые</label><select id="iv"><option value="0">только вручную</option><option value="5">5 мин</option><option value="15">15 мин</option><option value="60">час</option></select></div>';
+h+='<div class="fl"><label class="lb">резервный доступ (если CORS блокирует)</label><select id="px"><option value="1">включён</option><option value="0">выключен</option></select></div>';
+ov('Источники данных',h,'<button class="btn" data-a="back">Отмена</button><button class="btn go" data-a="srcok">Сохранить</button>');$('iv').value=String(S.iv);$('px').value=String(S.proxy)}
+function loadView(){var h='<div class="nt">Вставь блок данных (сообщение «данные») или JSON-обновление. Формат распознаётся автоматически.</div><div class="fl"><textarea id="ld" style="min-height:190px;font-family:var(--mo);font-size:11px" placeholder="@@DRINKS@@ …"></textarea></div><div class="row"><button class="btn" data-a="ldfile">Из файла</button></div>';
+ov('Загрузить данные',h,'<button class="btn" data-a="back">Отмена</button><button class="btn go" data-a="ldok">Загрузить</button>')}
+function parseBlock(txt){txt=String(txt).replace(/\r/g,'');
+if(txt.charAt(0)==='{'||txt.charAt(0)==='['){try{var j=JSON.parse(txt);if(j.drinks){S.ttk=j.drinks;S.shelf=j.shelf||S.shelf;if(j.ph)S.ph=j.ph;S.last=Date.now();return 1}}catch(x){}return 0}
+var dPart=txt.split('@@STEPS@@'),dr=dPart[0].replace('@@DRINKS@@',''),rest=dPart[1]||'',sp=rest.split('@@SHELF@@'),steps=[];
+try{steps=JSON.parse(sp[0])}catch(x){return 0}
+var ls=dr.trim().split('\n'),out=[],i,j,k,K=['s','m','l'];
+for(i=0;i<ls.length;i++){var p=ls[i].split('|');if(p.length<6)continue;
+var vs=p[3].split('^'),o={},lb={},gs=[],ix={},u='мл';
+for(j=0;j<vs.length&&j<3;j++){var t=vs[j].split('~'),sk=K[j],it=t[2].split(';');
+lb[sk]=t[0]||(vs.length>1?'вар.'+(j+1):(p[1]==='takeout'?'вынос':p[1]==='pf'?'партия':'стандарт'));
+var m=String(t[1]).match(/^([\d.,]+)\s*(.*)$/);if(m){o[sk]=nm(m[1]);if(m[2])u=m[2]}
+for(k=0;k<it.length;k++){var a=it[k].split(':');if(ix[a[0]]==null){ix[a[0]]=gs.length;gs.push({n:a[0],u:a[2]||'мл'})}gs[ix[a[0]]][sk]=nm(a[1])}}
+out.push({id:'d'+(i+1),n:p[0],c:p[1],v:p[2]||'—',u:u,o:o,g:gs,labs:lb,t:(steps[+p[4]]||'').split('|').join('\n')})}
+if(!out.length)return 0;S.ttk=out;
+var sl2=(sp[1]||'').trim().split('\n'),so=[];
+for(i=0;i<sl2.length;i++){var q=sl2[i].split('|');if(q.length<9)continue;
+so.push({id:'sh'+(i+1),n:q[1],cat:q[0],cond:q[2],sealed:q[3],opened:q[4],mark:q[5],d:+q[6]||0,h:+q[7]||0})}
+if(so.length)S.shelf=so;S.last=Date.now();return 1}
+function rowsOf(t){t=t.replace(/\r/g,'');var L=t.split('\n'),R2=[],i,j,tab=t.indexOf('\t')>=0;
+for(i=0;i<L.length;i++){if(!tr(L[i]))continue;if(tab){R2.push(L[i].split('\t'));continue}
+var r=[],c='',q=false,s=L[i];for(j=0;j<s.length;j++){var ch=s.charAt(j);
+if(q){if(ch==='"'){if(s.charAt(j+1)==='"'){c+='"';j++}else q=false}else c+=ch}
+else{if(ch==='"')q=true;else if(ch===','||ch===';'){r.push(c);c=''}else c+=ch}}r.push(c);R2.push(r)}return R2}
+function csvTTK(R2){var hi=-1,i,j,c2=3,c3=4,c4=5,cu=6,ct=7,lab={s:'стандарт'};
+for(i=0;i<R2.length&&i<10;i++)for(j=0;j<R2[i].length;j++)if(String(R2[i][j]).replace(/\s/g,'').replace('.',',')==='0,2'){hi=i;c2=j;break}
+if(hi>=0){for(j=0;j<R2[hi].length;j++){var v=String(R2[hi][j]).replace(/\s/g,'').replace('.',',');if(v==='0,3')c3=j;if(v==='0,4')c4=j}cu=c4+1;ct=cu+1;lab={s:'0,2',m:'0,3',l:'0,4'}}
+var out=[],cur=null,re=/^(чашка|кружка|хайбол|бокал|рюмка|френч|чайник|графин|рокс|флюте|стакан|айриш|PET|ПЭТ|питчер|кример)/i;
+for(i=(hi>=0?hi+1:0);i<R2.length;i++){var r=R2[i],a=tr(r[0]),b=tr(r[1]),q2=nm(r[c2]),q3=nm(r[c3]),q4=nm(r[c4]),u=tr(r[cu]),t=tr(r[ct]);
+if(/^наименование/i.test(a)||/^ингридиенты|^ингредиенты/i.test(b))continue;
+if(!a&&!b&&!t)continue;
+if(a&&re.test(a)&&b&&cur){cur.v+=(cur.v?' / ':'')+a}
+else if(a&&b&&b.toLowerCase()!=='выход'){var n0=a,g2='',m=a.match(/^(.*?\S)\s{2,}(.+)$/);
+if(m&&re.test(m[2])){n0=m[1];g2=m[2].replace(/\s{2,}/g,' / ')}
+cur={id:uid(),n:n0,c:'classic',v:g2,u:'',o:{},g:[],labs:{},t:t};out.push(cur);cur.g.push({n:b,s:q2,m:q3,l:q4,u:u})}
+else if(b.toLowerCase()==='выход'&&cur){if(q2!=null)cur.o.s=q2;if(q3!=null)cur.o.m=q3;if(q4!=null)cur.o.l=q4;cur.u=u||cur.u}
+else if(a&&!b&&cur){if(re.test(a))cur.v+=(cur.v?' / ':'')+a;else cur.n+=' '+a}
+else if(!a&&b&&cur)cur.g.push({n:b,s:q2,m:q3,l:q4,u:u});
+if(t&&cur&&!cur.t)cur.t=t}
+var res=[];for(i=0;i<out.length;i++){var d=out[i];if(!d.g.length)continue;
+var ns=d.g.map(function(x){return x.n.toLowerCase()}).join(' '),A=av(d),lb={},k;
+for(k=0;k<A.length;k++)lb[A[k]]=A.length>1?(lab[A[k]]||'вар.'+(k+1)):'стандарт';
+d.labs=lb;if(!d.v)d.v='—';if(!d.u)d.u='мл';
+d.c=/п\/ф/.test(d.n)?'pf':/notails|соул дроп/.test(ns)?'noalco':/глинтвейн|грог|пунш/.test(d.n.toLowerCase())?'warm':/милкшейк/.test(d.n.toLowerCase())?'shake':/чай/.test(d.n.toLowerCase())?'tea':(ns.indexOf('лёд')>=0||ns.indexOf('лед')>=0)?'cold':(ns.indexOf('эспрессо')>=0?'classic':'noncoffee');
+d.t=(d.t||'').replace(/\s*\d+\.\s*/g,'|').split('|').join('\n').replace(/^\n/,'');res.push(d)}return res}
+function csvShelf(R2){var out=[],i;for(i=0;i<R2.length;i++){var r=R2[i],n0=tr(r[0]);
+if(!n0||/наименование|условия|срок хранения/i.test(n0))continue;
+var op=tr(r[3])||tr(r[2]),dd=0,hh=0,m=op.match(/(\d+)\s*(сут|дн)/i),m2=op.match(/(\d+)\s*час/i),m3=op.match(/(\d+)\s*месяц/i);
+if(m)dd=+m[1];if(m2)hh=+m2[1];if(m3)dd=(+m3[1])*30;
+out.push({id:uid(),n:n0,cat:'Прочее',cond:tr(r[1])||'—',sealed:'—',opened:op||'—',mark:tr(r[4])||'дата вскрытия',d:dd,h:hh})}return out}
+function merge(arr,inc,keyName){var i,j,n=0;for(i=0;i<inc.length;i++){var f=-1;
+for(j=0;j<arr.length;j++)if(norm(arr[j][keyName])===norm(inc[i][keyName])){f=j;break}
+if(f>=0){inc[i].id=arr[f].id;arr[f]=inc[i]}else{arr.push(inc[i]);n++}}return n}
+function get(url){return new Promise(function(res){var done=0,to=setTimeout(function(){if(!done){done=1;res(null)}},12000);
+fetch(url).then(function(r){return r.ok?r.text():null}).then(function(t){if(!done){done=1;clearTimeout(to);res(t)}}).catch(function(){if(done)return;
+if(!S.proxy){done=1;clearTimeout(to);res(null);return}
+fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url)).then(function(r){return r.ok?r.text():null}).then(function(t){if(!done){done=1;clearTimeout(to);res(t)}}).catch(function(){if(!done){done=1;clearTimeout(to);res(null)}})})})}
+function sync(man){if(busy)return;if(!S.src.length){if(man)tst('Источники не заданы');return}
+busy=1;$('syn').innerHTML='обновляю…';var i,chain=Promise.resolve(),added=0,changed=0;
+for(i=0;i<S.src.length;i++)(function(u){chain=chain.then(function(){return get(u)}).then(function(t){
+if(!t||t.charAt(0)==='<')return;
+if(t.charAt(0)==='{'){try{var j=JSON.parse(t);
+if(j.drinks){changed+=merge(S.ttk,j.drinks,'n');added+=j.drinks.length}
+if(j.shelf)changed+=merge(S.shelf,j.shelf,'n');
+if(j.ph)for(var k in j.ph)S.ph[k]=j.ph[k];return}catch(x){}}
+var R2=rowsOf(t),head=JSON.stringify(R2.slice(0,6)).toLowerCase();
+if(head.indexOf('срок')>=0&&(head.indexOf('хранен')>=0||head.indexOf('вскрыт')>=0))merge(S.shelf,csvShelf(R2),'n');
+else if(head.indexOf('ингридиент')>=0||head.indexOf('ингредиент')>=0||head.indexOf('технологи')>=0)merge(S.ttk,csvTTK(R2),'n')})})(S.src[i]);
+chain.then(function(){busy=0;S.last=Date.now();save();render();if(man)tst('Готово: карт '+S.ttk.length+', сроков '+S.shelf.length)})}
+function sched(){if(sched._t)clearInterval(sched._t);if(S.iv>0)sched._t=setInterval(function(){if(!document.hidden)sync(0)},S.iv*60000)}
+function dl(n,t,ty){try{var b=new Blob([t],{type:ty||'application/json;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a)},1000);tst('Файл '+n+' сохранён')}catch(x){tst('Браузер не дал скачать')}}
+function ttext(d){var A=av(d),s=A.indexOf(S.size)>=0?S.size:A[0],i,r=d.n+' · '+sl(s,d)+(MULT>1?' ×'+MULT:'')+'\nПосуда: '+d.v+'\nВыход: '+((d.o&&d.o[s]!=null)?n1(d.o[s]*MULT):'—')+' '+d.u+'\n';
+for(i=0;i<d.g.length;i++)r+='— '+d.g[i].n+': '+(qt(d.g[i],s)||'—')+'\n';return r+'\n'+d.t}
+function cp(t){function ok(){tst('Скопировано')}function fb(){try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');document.body.removeChild(a);tst(r?'Скопировано':'Скопируй вручную')}catch(x){tst('Скопируй вручную')}}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function render(){rTTK();rShelf();rGlass();rStd();tabs()}
+document.addEventListener('click',function(ev){var el=ev.target;
+while(el&&el!==document&&!(el.getAttribute&&el.getAttribute('data-a')))el=el.parentNode;
+if(!el||el===document)return;
+var a=el.getAttribute('data-a'),v=el.getAttribute('data-v'),i;
+if(a==='tab')tab(v);else if(a==='back')back();else if(a==='set')settings();else if(a==='sync')sync(1);
+else if(a==='lock')lockView();
+else if(a==='lockoff'){ADM=0;render();back();tst('Режим чтения')}
+else if(a==='pinok'){var p=$('pin').value;
+if(!S.pin){var p2=$('pin2').value;if(p.length<4){tst('Минимум 4 символа');return}if(p!==p2){tst('PIN не совпал');return}
+S.pin=String(hash(p));save();ADM=1;render();back();tst('PIN задан. Ты админ')}
+else{if(String(hash(p))!==S.pin){tst('Неверный PIN');return}ADM=1;render();back();tst('Режим администратора')}}
+else if(a==='drink'){MULT=1;drink(v)}
+else if(a==='dsz'){S.size=v;save();drink(curD)}
+else if(a==='mul'){MULT=+v||1;drink(curD)}
+else if(a==='ing'){S.q=v;S.cat='все';save();rTTK();tab('ttk');back()}
+else if(a==='cat'){S.cat=v;save();rTTK();$('vw').scrollTop=0}
+else if(a==='clr'){S.q='';S.cat='все';save();rTTK()}
+else if(a==='fav'){i=S.fav.indexOf(v);if(i>=0)S.fav.splice(i,1);else S.fav.push(v);save();rTTK();drink(v)}
+else if(a==='sn'){S.nt[v]=$('dn').value;save();tst('Заметка сохранена')}
+else if(a==='cp'){var d=find(v);if(d)cp(ttext(d))}
+else if(a==='dnew')dedit(null);else if(a==='dedit')dedit(v);else if(a==='dsave')dsave(v);
+else if(a==='ddel'){if(!ADM)return;for(i=0;i<S.ttk.length;i++)if(S.ttk[i].id===v)S.ttk.splice(i,1);save();rTTK();back();tst('Карта удалена')}
+else if(a==='ira'){var c=$('irs');if(c){var dv=document.createElement('div');dv.innerHTML=irow();c.appendChild(dv.firstChild)}}
+else if(a==='ird'){var rw=el.parentNode;if(rw&&rw.parentNode)rw.parentNode.removeChild(rw)}
+else if(a==='scat'){S.scat=v;save();rShelf()}else if(a==='sclr'){S.sq='';save();rShelf()}
+else if(a==='sview')sview(v);else if(a==='snew')snew();
+else if(a==='sopen'){if(S.opened[v])delete S.opened[v];else S.opened[v]=Date.now();save();rShelf();tabs();if($('ov').className==='ov on')sview(v)}
+else if(a==='sdel'){if(!ADM)return;for(i=0;i<S.shelf.length;i++)if(S.shelf[i].id===v)S.shelf.splice(i,1);delete S.opened[v];save();rShelf();tabs();back()}
+else if(a==='ssave'){var n0=tr($('nN').value);if(!n0){tst('Введи название');return}
+S.shelf.push({id:uid(),n:n0,cat:$('nCat').value,cond:tr($('nC').value)||'—',sealed:'—',opened:tr($('nO').value)||'—',mark:tr($('nM').value)||'—',d:+$('nD').value||0,h:+$('nH').value||0});
+save();rShelf();tabs();back();tst('Запись добавлена')}
+else if(a==='ph'){if(!ADM)return;var ip=document.createElement('input');ip.type='file';ip.accept='image/*';ip.onchange=function(){var f=ip.files&&ip.files[0];if(!f)return;var rd=new FileReader();
+rd.onload=function(){var im=new Image();im.onload=function(){var cv=document.createElement('canvas'),w=240,hh=Math.round(im.height*w/im.width);cv.width=w;cv.height=hh;cv.getContext('2d').drawImage(im,0,0,w,hh);
+S.ph[v]=cv.toDataURL('image/jpeg',.7);save();rGlass();tst('Фото добавлено')};im.src=String(rd.result)};rd.readAsText?'':0;rd.readAsDataURL(f)};ip.click()}
+else if(a==='acc'){var ac=$('ac'+v);if(ac)ac.className=ac.className.indexOf('on')>=0?'acc':'acc on'}
+else if(a==='timer')timerView();else if(a==='chk')chkView();else if(a==='quiz')quizView();
+else if(a==='ck'){var dd=el.getAttribute('data-d');S.ck[dd]=S.ck[dd]||{};S.ck[dd][v]=!S.ck[dd][v];if(!S.ck[dd][v])delete S.ck[dd][v];save();el.className=S.ck[dd][v]?'tk on':'tk';el.parentNode.className=S.ck[dd][v]?'ck dn':'ck'}
+else if(a==='ckr'){delete S.ck[v];save();chkView()}
+else if(a==='qre'){qz={i:0,r:0,a:0};$('ovb').innerHTML=qh()}
+else if(a==='qa'){if(qz.a)return;qz.a=1;var q=QUIZ[qz.i],p=+v,bs=qa('.qo');
+for(i=0;i<bs.length;i++){if(i===q[2])bs[i].className='qo rt';else if(i===p)bs[i].className='qo wr'}
+if(p===q[2])qz.r++;$('qx').innerHTML='<div class="nt '+(p===q[2]?'ok':'bad')+'" style="margin-top:10px">'+e(q[3])+'</div><button class="btn go bl" data-a="qn">Дальше</button>'}
+else if(a==='qn'){qz.i++;qz.a=0;$('ovb').innerHTML=qh();$('ovb').scrollTop=0}
+else if(a==='ts'){var b=$('tbtn');if(tint){clearInterval(tint);tint=null;b.innerHTML='Продолжить';return}
+var t0=Date.now()-tval*1000;b.innerHTML='Пауза';
+tint=setInterval(function(){var tv=$('tv');if(!tv){clearInterval(tint);tint=null;return}
+tval=(Date.now()-t0)/1000;tv.innerHTML=tval.toFixed(1);$('tbar').style.width=Math.min(100,tval/(R.t+2)*100)+'%';
+tv.style.color=Math.abs(tval-R.t)>R.tol?'var(--bad)':'var(--ok)'},100)}
+else if(a==='tr'){if(tint){clearInterval(tint);tint=null}tval=0;$('tv').innerHTML='0.0';$('tbar').style.width='0';$('tbtn').innerHTML='Старт'}
+else if(a==='th'){S.th=v;save();document.documentElement.setAttribute('data-theme',v);qa('[data-a=th]').forEach(function(x){x.className=x.getAttribute('data-v')===v?'on':''})}
+else if(a==='fs'){S.fs=v;save();document.documentElement.setAttribute('data-fs',v);qa('[data-a=fs]').forEach(function(x){x.className=x.getAttribute('data-v')===v?'on':''})}
+else if(a==='src')srcView();
+else if(a==='srcok'){S.src=$('src').value.split('\n').map(tr).filter(Boolean);S.iv=+$('iv').value;S.proxy=+$('px').value;save();sched();back();sync(1)}
+else if(a==='load')loadView();
+else if(a==='ldok'){if(parseBlock($('ld').value)){save();render();back();tst('Загружено: карт '+S.ttk.length+', сроков '+S.shelf.length)}else tst('Не распознал данные')}
+else if(a==='ldfile'){var f2=document.createElement('input');f2.type='file';f2.accept='.txt,.json,.csv';f2.onchange=function(){var f=f2.files&&f2.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){$('ld').value=String(rd.result)};rd.readAsText(f)};f2.click()}
+else if(a==='pub')dl('kk-data.json',JSON.stringify({v:Date.now(),drinks:S.ttk,shelf:S.shelf,ph:S.ph}));
+else if(a==='exp')dl('kk-backup.json',JSON.stringify(S));
+else if(a==='impf'){var i2=document.createElement('input');i2.type='file';i2.accept='.json';i2.onchange=function(){var f=i2.files&&i2.files[0];if(!f)return;var rd=new FileReader();
+rd.onload=function(){try{var j=JSON.parse(String(rd.result));if(j.ttk){S=j}else if(j.drinks){S.ttk=j.drinks;S.shelf=j.shelf||S.shelf}save();render();back();tst('Восстановлено')}catch(x){tst('Не бэкап')}};rd.readAsText(f)};i2.click()}
+},false);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&$('ov').className==='ov on')back()},false);
+window.addEventListener('online',function(){sync(0)});
+document.documentElement.setAttribute('data-theme',S.th);document.documentElement.setAttribute('data-fs',S.fs);
+render();qa('.sc').forEach(function(x){x.className='sc'});$('sc-'+S.tab).className='sc on';
+sched();setTimeout(function(){sync(0)},600);
+setInterval(function(){if(S.tab==='shelf')rShelf();tabs()},60000);
+})();
+</script></body></html>
