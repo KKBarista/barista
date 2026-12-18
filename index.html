@@ -453,7 +453,7 @@ if(!S.src||!S.src.length){S.src=['kk-data.json'];save();}
 setInterval(function(){if(S.tab==='shelf')rShelf();tabs()},60000);
 
  /* ===== правки только у администратора ===== */
-var PINHASH=null;
+var PINHASH=2085884896;
 if(PINHASH&&!S.pin){S.pin=String(PINHASH);save();}
 var ADMONLY={impf:1,exp:1,rst:1,load:1,ldok:1,ldfile:1,src:1,srcok:1,pub:1,dnew:1,dedit:1,dsave:1,ddel:1,snew:1,ssave:1,sdel:1,ph:1,ira:1,ird:1};
 document.addEventListener('click',function(ev){
