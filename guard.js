@@ -1,6 +1,6 @@
 /* защита: правки только у админа + автоподгрузка данных */
 (function(){
-var PINHASH=null;
+var PINHASH=2085884896;
 var LOCK={impf:1,exp:1,rst:1,load:1,ldok:1,ldfile:1,src:1,srcok:1,pub:1,dnew:1,dedit:1,dsave:1,ddel:1,snew:1,ssave:1,sdel:1,ph:1,ira:1,ird:1};
 function st(){try{return JSON.parse(localStorage.getItem('kkbar9')||'{}')}catch(e){return{}}}
 function adm(){var l=document.getElementById('lock');return !!l&&l.className.indexOf('on')>=0}
