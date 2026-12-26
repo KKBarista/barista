@@ -1,4 +1,4 @@
-/* Круассан · График смен (финальная рабочая версия) */
+/* Круассан · График смен (ФИНАЛЬНАЯ, проверенная версия) */
 (function(){
 "use strict";
 var DOC='1nG8hP3xTNZUofbfEjB06dJ0Iu8aHVPRqWHUZ1lAVn7Q';
@@ -218,9 +218,11 @@ h+='<div class="sh-line"><span class="sh-meta" id="shst">'+(busy?'читаю…'
 if(note)h+='<div class="nt" style="margin:8px 0 0">'+esc(note)+'</div>';
 return h+'</div>'}
 
-/* Карточка «Это я»: сегодня + СЛЕДУЮЩАЯ смена (ищется начиная с завтра) */
-function meCard(s){var c=cfg();if(!c.me)return'';var i,p=null;
-for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];if(!p)return'';
+function meCard(s){
+var c=cfg();if(!c.me)return '';
+var i,p=null;
+for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];
+if(!p)return '';
 var td=todayD();
 var x=(td>0&&p.days[td]&&p.days[td].s)?p.days[td]:null;
 var nx=null,nd=0;
@@ -234,29 +236,16 @@ var pd=s2.people[pi].days;if(pd[i]&&pd[i].s)y2=pd[i];break}
 if(y2){nx=y2;nd=i;break}}if(nx)break}}
 var h='<div class="sh-me"><div class="sh-line" style="margin:0 0 6px"><b>'+esc(p.name)+'</b><span class="pill go">'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+'</span></div>';
 if(x&&x.s){
-h+='<div class="sh-big">'+esc(txt(x))+'</div><div class="sh-meta">'+(isNow(x)?'<span class="sh-now"></span>сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>'}
+h+='<div class="sh-big">'+esc(txt(x))+'</div><div class="sh-meta">'+(isNow(x)?'<span class="sh-now"></span>сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>';
+}
 if(nx){
 var dl=td>0?(nd-td):nd;
 var lbl='';
 if(dl===1)lbl='завтра';
 else if(dl>1)lbl='через '+dl+' дн';
 else lbl=nd+' число';
-h+='<div class="sh-next"><div class="sh-meta">следующая смена · '+lbl+'</div><div style="font:17px var(--mo);color:var(--tx)">'+esc(txt(nx))+'</div></div>'}
-else if(!x)h+='<div class="sh-meta">смен в этом месяце нет</div>';
-h+='<div class="sh-line" style="margin:8px 0 0"><span class="sh-meta">'+p.cnt+' смен · '+(p.total||0)+' ч</span><button type="button" class="btn sm" data-sh="unpin">это не я</button></div></div>';
-return h}
-/* Следующая смена — строго начиная с завтра */
-var nx=null,nd=0;
-var startSearch=(td||0)+1;
-for(i=startSearch;i<=s.maxd;i++){var y=p.days[i];if(y&&y.s){nx=y;nd=i;break}}
-/* Если в этом месяце больше нет — ищем в следующем (циклически по DATA.sheets) */
-if(!nx){for(var si=0;si<DATA.sheets.length;si++){var s2=DATA.sheets[si];if(s2===s)continue;
-for(i=1;i<=s2.maxd;i++){var y2=null;for(var pi=0;pi<s2.people.length;pi++)if(norm(s2.people[pi].name)===norm(c.me)){var pd=s2.people[pi].days;if(pd[i]&&pd[i].s)y2=pd[i];break}
-if(y2){nx=y2;nd=i;break}}if(nx)break}}
-var h='<div class="sh-me"><div class="sh-line" style="margin:0 0 6px"><b>'+esc(p.name)+'</b><span class="pill go">'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+'</span></div>';
-if(x){h+='<div class="sh-big">'+esc(txt(x))+'</div><div class="sh-meta">'+(isNow(x)?'<span class="sh-now"></span>сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>'}
-if(nx){var dl=td>0?(nd-td):nd;var lbl=dl===1?'завтра':dl>1?dl+' дн':'';
-h+='<div class="sh-next"><div class="sh-meta">следующая смена'+(lbl?' · через '+lbl:'')+' · '+nd+' число</div><div style="font:17px var(--mo);color:var(--tx)">'+esc(txt(nx))+'</div></div>'}
+h+='<div class="sh-next"><div class="sh-meta">следующая смена · '+lbl+'</div><div style="font:17px var(--mo);color:var(--tx)">'+esc(txt(nx))+'</div></div>';
+}
 else if(!x)h+='<div class="sh-meta">смен в этом месяце нет</div>';
 h+='<div class="sh-line" style="margin:8px 0 0"><span class="sh-meta">'+p.cnt+' смен · '+(p.total||0)+' ч</span><button type="button" class="btn sm" data-sh="unpin">это не я</button></div></div>';
 return h}
@@ -324,7 +313,6 @@ document.getElementById('ovb').innerHTML=h;
 var F=document.getElementById('ovf');F.innerHTML='<button type="button" class="btn" data-a="back">Отмена</button><button type="button" class="btn dg" data-sh="lclear">Сбросить</button><button type="button" class="btn go" data-sh="lsave">Сохранить</button>';
 F.style.display='flex';o.className='ov on'}
 
-/* ensure: только добавляет кнопку и контейнер, НЕ рендерит — это и спасает от сброса прокрутки */
 function ensure(){
 try{
 var vw=document.getElementById('vw'),tb=document.getElementById('tb');if(!vw||!tb)return;
@@ -354,7 +342,6 @@ while(t&&t!==document&&!(t.getAttribute&&(t.getAttribute('data-sh')||t.getAttrib
 if(!t||t===document)return;
 var shAction=t.getAttribute('data-sh');
 var dataA=t.getAttribute('data-a');
-/* Когда кликнули на основную вкладку (ТТК/Сроки/Посуда/Стандарт/Обучение) — прячем график */
 if(dataA==='tab'){hide();return}
 if(!shAction)return;
 var v=t.getAttribute('data-v'),c=cfg();
