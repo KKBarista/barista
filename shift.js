@@ -1,4 +1,4 @@
-/* Круассан · График смен (ФИНАЛЬНАЯ, проверенная версия) */
+/* Круассан · График смен (ФИНАЛЬНАЯ, с умным поиском ближайшей смены) */
 (function(){
 "use strict";
 var DOC='1nG8hP3xTNZUofbfEjB06dJ0Iu8aHVPRqWHUZ1lAVn7Q';
@@ -96,8 +96,6 @@ function curSheet(){var c=cfg(),i;if(!DATA.sheets.length)return null;
 for(i=0;i<DATA.sheets.length;i++)if(DATA.sheets[i].title===c.sheet)return DATA.sheets[i];
 var n=new Date();for(i=0;i<DATA.sheets.length;i++){var my=DATA.sheets[i].my;if(my&&my.m===n.getMonth()&&my.y===n.getFullYear())return DATA.sheets[i]}
 return DATA.sheets[DATA.sheets.length-1]||DATA.sheets[0]}
-
-function todayD(){var s=curSheet(),n=new Date();if(!s||!s.my)return 0;return(s.my.m===n.getMonth()&&s.my.y===n.getFullYear())?n.getDate():0}
 
 function accept(got,title,hashes,t){
 var p=parseSheet(rowsOf(t),title);if(!p)return false;
@@ -218,35 +216,98 @@ h+='<div class="sh-line"><span class="sh-meta" id="shst">'+(busy?'читаю…'
 if(note)h+='<div class="nt" style="margin:8px 0 0">'+esc(note)+'</div>';
 return h+'</div>'}
 
+/* УМНЫЙ ПОИСК БЛИЖАЙШЕЙ СМЕНЫ ПО ВСЕМ ЛИСТАМ */
 function meCard(s){
 var c=cfg();if(!c.me)return '';
 var i,p=null;
 for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];
 if(!p)return '';
-var td=todayD();
-var x=(td>0&&p.days[td]&&p.days[td].s)?p.days[td]:null;
-var nx=null,nd=0;
-var startSearch=(td||0)+1;
-for(i=startSearch;i<=s.maxd;i++){var y=p.days[i];if(y&&y.s){nx=y;nd=i;break}}
-if(!nx&&DATA.sheets.length>1){
-for(var si=0;si<DATA.sheets.length;si++){var s2=DATA.sheets[si];if(s2===s)continue;
-for(i=1;i<=s2.maxd;i++){var y2=null;
-for(var pi=0;pi<s2.people.length;pi++)if(norm(s2.people[pi].name)===norm(c.me)){
-var pd=s2.people[pi].days;if(pd[i]&&pd[i].s)y2=pd[i];break}
-if(y2){nx=y2;nd=i;break}}if(nx)break}}
+
+var now = new Date();
+var currentY = now.getFullYear();
+var currentM = now.getMonth();
+var currentD = now.getDate();
+var currentMins = now.getHours()*60 + now.getMinutes();
+
+var nextShift = null;
+var nextShiftDate = null;
+var nextShiftTxt = '';
+var nextShiftLbl = '';
+
+for(var si=0; si<DATA.sheets.length; si++){
+  var sheet = DATA.sheets[si];
+  if(!sheet || !sheet.my) continue;
+  
+  var personInSheet = null;
+  for(var pi=0; pi<sheet.people.length; pi++){
+    if(norm(sheet.people[pi].name) === norm(c.me)){
+      personInSheet = sheet.people[pi];
+      break;
+    }
+  }
+  if(!personInSheet) continue;
+  
+  var y = sheet.my.y;
+  var m = sheet.my.m;
+  
+  for(var d=1; d<=sheet.maxd; d++){
+    var shift = personInSheet.days[d];
+    if(!shift || !shift.s) continue;
+    
+    var shiftDate = new Date(y, m, d);
+    var isToday = (y === currentY && m === currentM && d === currentD);
+    
+    if (y < currentY || (y === currentY && m < currentM)) {
+       continue;
+    }
+    if (isToday && shift.e) {
+       var endMins = mins(shift.e);
+       if (endMins !== null && currentMins >= endMins) {
+           continue;
+       }
+    }
+    
+    if (!nextShiftDate || shiftDate < nextShiftDate) {
+        nextShiftDate = shiftDate;
+        nextShift = shift;
+        
+        if (isToday) {
+            nextShiftLbl = 'сегодня';
+        } else {
+            var todayStart = new Date(currentY, currentM, currentD);
+            var shiftStart = new Date(y, m, d);
+            var daysDiff = Math.round((shiftStart - todayStart) / (1000 * 60 * 60 * 24));
+            
+            if (daysDiff === 1) nextShiftLbl = 'завтра';
+            else if (daysDiff > 1) nextShiftLbl = 'через ' + daysDiff + ' дн';
+            else nextShiftLbl = d + ' ' + (MONN[m]||'число');
+        }
+        nextShiftTxt = txt(shift);
+    }
+  }
+}
+
 var h='<div class="sh-me"><div class="sh-line" style="margin:0 0 6px"><b>'+esc(p.name)+'</b><span class="pill go">'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+'</span></div>';
-if(x&&x.s){
-h+='<div class="sh-big">'+esc(txt(x))+'</div><div class="sh-meta">'+(isNow(x)?'<span class="sh-now"></span>сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>';
+
+if (nextShift) {
+    var isNow = false;
+    if (nextShiftDate.getFullYear() === currentY && nextShiftDate.getMonth() === currentM && nextShiftDate.getDate() === currentD && nextShift.s && nextShift.e) {
+        var startMins = mins(nextShift.s);
+        var endMins = mins(nextShift.e);
+        if (startMins !== null && endMins !== null) {
+            if (endMins < startMins) endMins += 1440;
+            if (currentMins >= startMins && currentMins <= endMins) {
+                isNow = true;
+            }
+        }
+    }
+    
+    h+='<div class="sh-big">'+esc(nextShiftTxt)+'</div>';
+    h+='<div class="sh-meta">'+(isNow?'<span class="sh-now"></span>сейчас на смене':'ближайшая смена · '+nextShiftLbl)+'</div>';
+} else {
+    h+='<div class="sh-meta">смен не найдено</div>';
 }
-if(nx){
-var dl=td>0?(nd-td):nd;
-var lbl='';
-if(dl===1)lbl='завтра';
-else if(dl>1)lbl='через '+dl+' дн';
-else lbl=nd+' число';
-h+='<div class="sh-next"><div class="sh-meta">следующая смена · '+lbl+'</div><div style="font:17px var(--mo);color:var(--tx)">'+esc(txt(nx))+'</div></div>';
-}
-else if(!x)h+='<div class="sh-meta">смен в этом месяце нет</div>';
+
 h+='<div class="sh-line" style="margin:8px 0 0"><span class="sh-meta">'+p.cnt+' смен · '+(p.total||0)+' ч</span><button type="button" class="btn sm" data-sh="unpin">это не я</button></div></div>';
 return h}
 
@@ -265,6 +326,8 @@ h+='<td class="'+(dy2.we?'we ':'')+(d===td?'tod':'')+'">';
 h+=x?'<div class="sh-cell '+cls(x)+(isNow(x)&&d===td?' now':'')+'" data-sh="person" data-v="'+esc(p.id)+'"><b>'+esc(x.label||x.s)+'</b>'+(x.label?'':'<i>'+esc(x.e||'')+'</i><u>'+(x.h||0)+'ч</u>')+'</div>':'<div class="sh-off">·</div>';
 h+='</td>'}h+='</tr>'}
 return h+'</tbody></table></div><div class="sh-leg" style="margin-top:8px"><span><i style="background:var(--go)"></i>12ч+</span><span><i style="background:var(--ok)"></i>8–11ч</span><span><i style="background:var(--in)"></i>до 8ч</span><span><i style="background:var(--bad)"></i>отметка</span></div>'}
+
+function todayD(){var s=curSheet(),n=new Date();if(!s||!s.my)return 0;return(s.my.m===n.getMonth()&&s.my.y===n.getFullYear())?n.getDate():0}
 
 function todayView(s){var td=todayD(),list=filtered(s),h='',i;if(!td)return'<div class="sh-empty">В листе «'+esc(s.title)+'» нет сегодняшнего числа.</div>';
 var by={},any=0;for(i=0;i<list.length;i++){var p=list[i],x=p.days[td];if(!x||(!x.s&&!x.label))continue;(by[p.loc]=by[p.loc]||[]).push(p);any++}
@@ -305,7 +368,7 @@ document.getElementById('ovt').innerHTML=p.name;document.getElementById('ovb').i
 var F=document.getElementById('ovf');F.innerHTML='<button type="button" class="btn" data-a="back">Закрыть</button><button type="button" class="btn" data-sh="copy" data-v="'+esc(p.id)+'">Копировать</button><button type="button" class="btn go" data-sh="pin" data-v="'+esc(p.name)+'">Это я</button>';
 F.style.display='flex';o.className='ov on';document.getElementById('ovb').scrollTop=0}
 
-function linksView(){var c=cfg(),h='<div class="nt">Открой в таблице вкладку Январь 27, скопируй адрес из браузера и вставь сюда. В адресе есть #gid=число. По одной ссылке на строку.</div>';
+function linksView(){var c=cfg(),h='<div class="nt">Открой в таблице вкладку, скопируй адрес из браузера и вставь сюда. В адресе есть #gid=число. По одной ссылке на строку.</div>';
 h+='<div class="fl"><label class="lb">ссылки вкладок</label><textarea id="shl" style="min-height:130px;font:11px var(--mo)" placeholder="https://docs.google.com/…/edit#gid=123456789 Январь 27">'+esc(c.links.map(function(x){return x.gid+' '+x.name}).join('\n'))+'</textarea></div>';
 h+='<div class="nt ok">Сейчас загружено: '+(DATA.sheets.length?DATA.sheets.map(function(s){return esc(s.title)+' ('+s.people.length+')'}).join(', '):'ничего')+'</div>';
 var o=document.getElementById('ov');document.getElementById('ovt').innerHTML='Листы графика';
