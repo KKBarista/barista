@@ -223,6 +223,28 @@ function meCard(s){var c=cfg();if(!c.me)return'';var i,p=null;
 for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];if(!p)return'';
 var td=todayD();
 var x=(td>0&&p.days[td]&&p.days[td].s)?p.days[td]:null;
+var nx=null,nd=0;
+var startSearch=(td||0)+1;
+for(i=startSearch;i<=s.maxd;i++){var y=p.days[i];if(y&&y.s){nx=y;nd=i;break}}
+if(!nx&&DATA.sheets.length>1){
+for(var si=0;si<DATA.sheets.length;si++){var s2=DATA.sheets[si];if(s2===s)continue;
+for(i=1;i<=s2.maxd;i++){var y2=null;
+for(var pi=0;pi<s2.people.length;pi++)if(norm(s2.people[pi].name)===norm(c.me)){
+var pd=s2.people[pi].days;if(pd[i]&&pd[i].s)y2=pd[i];break}
+if(y2){nx=y2;nd=i;break}}if(nx)break}}
+var h='<div class="sh-me"><div class="sh-line" style="margin:0 0 6px"><b>'+esc(p.name)+'</b><span class="pill go">'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+'</span></div>';
+if(x&&x.s){
+h+='<div class="sh-big">'+esc(txt(x))+'</div><div class="sh-meta">'+(isNow(x)?'<span class="sh-now"></span>сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>'}
+if(nx){
+var dl=td>0?(nd-td):nd;
+var lbl='';
+if(dl===1)lbl='завтра';
+else if(dl>1)lbl='через '+dl+' дн';
+else lbl=nd+' число';
+h+='<div class="sh-next"><div class="sh-meta">следующая смена · '+lbl+'</div><div style="font:17px var(--mo);color:var(--tx)">'+esc(txt(nx))+'</div></div>'}
+else if(!x)h+='<div class="sh-meta">смен в этом месяце нет</div>';
+h+='<div class="sh-line" style="margin:8px 0 0"><span class="sh-meta">'+p.cnt+' смен · '+(p.total||0)+' ч</span><button type="button" class="btn sm" data-sh="unpin">это не я</button></div></div>';
+return h}
 /* Следующая смена — строго начиная с завтра */
 var nx=null,nd=0;
 var startSearch=(td||0)+1;
