@@ -90,6 +90,14 @@ if(list.length){cb(list.slice(0,6));return}
 cb(null)})}
 
 var DATA=J(SK,{sheets:[],at:0,list:[],disc:0,fresh:[]});
+/* Дефолтные листы графика */
+if(!DATA.list||!DATA.list.length){
+  DATA.list=[
+    {name:'Декабрь 26'},
+    {name:'Январь 27'}
+  ];
+  W(SK,DATA);
+}
 var busy=false,active=false,el=null,note='';
 
 function curSheet(){var c=cfg(),i;if(!DATA.sheets.length)return null;
