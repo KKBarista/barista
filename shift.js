@@ -1,4 +1,4 @@
-/* Круассан · График смен (ФИНАЛЬНАЯ, с умным поиском ближайшей смены) */
+/* Круассан · График смен (ИСПРАВЛЕНА логика дат: теперь игнорирует прошедшие смены) */
 (function(){
 "use strict";
 var DOC='1nG8hP3xTNZUofbfEjB06dJ0Iu8aHVPRqWHUZ1lAVn7Q';
@@ -216,7 +216,7 @@ h+='<div class="sh-line"><span class="sh-meta" id="shst">'+(busy?'читаю…'
 if(note)h+='<div class="nt" style="margin:8px 0 0">'+esc(note)+'</div>';
 return h+'</div>'}
 
-/* УМНЫЙ ПОИСК БЛИЖАЙШЕЙ СМЕНЫ ПО ВСЕМ ЛИСТАМ */
+/* ИСПРАВЛЕННАЯ ЛОГИКА: строго игнорирует смены, дата которых уже прошла */
 function meCard(s){
 var c=cfg();if(!c.me)return '';
 var i,p=null;
@@ -228,6 +228,7 @@ var currentY = now.getFullYear();
 var currentM = now.getMonth();
 var currentD = now.getDate();
 var currentMins = now.getHours()*60 + now.getMinutes();
+var todayStart = new Date(currentY, currentM, currentD);
 
 var nextShift = null;
 var nextShiftDate = null;
@@ -257,16 +258,19 @@ for(var si=0; si<DATA.sheets.length; si++){
     var shiftDate = new Date(y, m, d);
     var isToday = (y === currentY && m === currentM && d === currentD);
     
-    if (y < currentY || (y === currentY && m < currentM)) {
-       continue;
-    }
-    if (isToday && shift.e) {
-       var endMins = mins(shift.e);
-       if (endMins !== null && currentMins >= endMins) {
-           continue;
-       }
+    // Пропускаем смены, дата которых уже прошла
+    if (shiftDate < todayStart) {
+        if (!isToday) continue;
+        // Если это сегодня, проверяем, не закончилась ли смена
+        if (isToday && shift.e) {
+            var endMins = mins(shift.e);
+            if (endMins !== null && currentMins >= endMins) {
+                continue;
+            }
+        }
     }
     
+    // Это будущая или текущая активная смена
     if (!nextShiftDate || shiftDate < nextShiftDate) {
         nextShiftDate = shiftDate;
         nextShift = shift;
@@ -274,10 +278,7 @@ for(var si=0; si<DATA.sheets.length; si++){
         if (isToday) {
             nextShiftLbl = 'сегодня';
         } else {
-            var todayStart = new Date(currentY, currentM, currentD);
-            var shiftStart = new Date(y, m, d);
-            var daysDiff = Math.round((shiftStart - todayStart) / (1000 * 60 * 60 * 24));
-            
+            var daysDiff = Math.round((shiftDate - todayStart) / (1000 * 60 * 60 * 24));
             if (daysDiff === 1) nextShiftLbl = 'завтра';
             else if (daysDiff > 1) nextShiftLbl = 'через ' + daysDiff + ' дн';
             else nextShiftLbl = d + ' ' + (MONN[m]||'число');
