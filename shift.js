@@ -299,8 +299,14 @@ if(a==='copy'){ev.stopPropagation();ev.preventDefault();var s=curSheet(),p=null,
 var tx=p.name+' · '+p.loc+' · '+s.title+'\n';for(i=1;i<=s.maxd;i++){var x=p.days[i];if(x)tx+=i+' — '+txt(x)+' ('+(x.h||0)+' ч)\n'}
 if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){say('Скопировано')},function(){say('Скопируй вручную')});return}
 },true);
-document.addEventListener('click',function(ev){var t=ev.target;while(t&&t!==document&&!(t.getAttribute&&t.getAttribute('data-a')))t=t.parentNode;
-if(t&&t!==document&&t.getAttribute('data-a')==='tab')active=false},true);
+document.addEventListener('click',function(ev){
+var t=ev.target;
+while(t&&t!==document&&!(t.getAttribute&&t.getAttribute('data-a')))t=t.parentNode;
+if(t&&t!==document&&t.getAttribute('data-a')==='tab'){
+active=false;
+if(el){el.className='sc';el.style.display='none'}
+}
+},true);
 function timer(){if(timer._t)clearInterval(timer._t);timer._t=setInterval(function(){if(!document.hidden)load(false)},(cfg().iv||5)*60000)}
 function boot(){
 ensure();timer();
