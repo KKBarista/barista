@@ -145,13 +145,13 @@ function rng(k,label,val,min,max,unit){return '<div class="th-row"><label for="r
 function ckRow(id,name){return '<div class="th-ck"><span>'+name+'</span><b id="ck_'+id+'">—</b><span class="th-badge th-ok" id="cb_'+id+'">AA</span></div>'}
 function stage(){
 return '<div class="th-stage"><div class="th-card"><p class="th-t">живой предпросмотр</p>'
-+'<div class="chips" style="padding-bottom:8px"><button class="ch on" type="button">☕ Кофе классика<i>7</i></button><button class="ch" type="button">🍵 Чаи</button><button class="ch" type="button">🧪 П/Ф</button></div>'
-+'<div class="li"><span class="em">☕</span><span style="flex:1;min-width:0"><b>Капучино</b><span class="mt">чашка 180/330 мл · 2 объёма</span></span><span class="rt"><b>180</b><span>мл</span></span></div>'
++'<div class="chips" style="padding-bottom:8px"><button class="ch on" type="button">Кофе классика<i>7</i></button><button class="ch" type="button">Чаи</button><button class="ch" type="button">П/Ф</button></div>'
++'<div class="li"><span class="em"></span><span style="flex:1;min-width:0"><b>Капучино</b><span class="mt">чашка 180/330 мл · 2 объёма</span></span><span class="rt"><b>180</b><span>мл</span></span></div>'
 +'<div class="cd" style="margin:0 0 9px"><div class="ing"><span>молоко</span><b>140 мл</b></div><div class="ing"><span>эспрессо</span><b>0,5 прц (15 г)</b></div></div>'
 +'<div class="row" style="margin-bottom:9px"><button class="btn sm go" type="button">Опубликовать</button><button class="btn sm" type="button">Копировать</button><button class="btn sm dg" type="button">Удалить</button></div>'
 +'<div><span class="pill ok">свежий</span><span class="pill go">осталось 12 ч</span><span class="pill bad">просрочено</span></div>'
 +'<div class="th-bar"><i></i></div>'
-+'<div class="th-mini"><div class="on"><em>☕</em>ТТК</div><div><em>⏳</em>Сроки</div><div><em>🥂</em>Посуда</div><div><em>📚</em>Обучение</div></div>'
++'<div class="th-mini"><div class="on"><em></em>ТТК</div><div><em></em>Сроки</div><div><em></em>Посуда</div><div><em></em>Обучение</div></div>'
 +'</div><div class="th-card th-strip"><p class="th-t">палитра · 8 оттенков</p><div class="th-sw" id="thsw"></div></div></div>'}
 function controls(p){
 var h='<div><div class="th-card"><p class="th-t">основа</p><div class="th-seg" style="margin-bottom:10px">'
@@ -171,8 +171,8 @@ PRESETS.forEach(function(x,i){var pv=pal(x.p);h+='<button type="button" class="t
 h+='</div></div>';
 h+='<div class="th-card"><p class="th-t">контраст · читаемость</p>'+ckRow('tx','Текст на фоне')+ckRow('mu','Подписи на фоне')+ckRow('go','Акцент на фоне')+ckRow('on','Текст на кнопке')+'</div>';
 h+='<div class="th-card"><p class="th-t">действия</p><div class="th-acts">'
-+'<button type="button" class="btn sm" data-th="rand">🎲 Случайно</button>'
-+'<button type="button" class="btn sm" data-th="reset">↺ Сброс</button>'
++'<button type="button" class="btn sm" data-th="rand">Случайно</button>'
++'<button type="button" class="btn sm" data-th="reset">Сброс</button>'
 +'<button type="button" class="btn sm" data-th="css">Скопировать CSS</button>'
 +'<button type="button" class="btn sm" data-th="dl">Скачать JSON</button>'
 +'<button type="button" class="btn sm" data-th="imp">Импорт</button>'
@@ -185,8 +185,8 @@ if(el)return;
 el=document.createElement('div');el.className='th';el.id='th';
 el.innerHTML='<div class="th-h"><button class="ib" type="button" data-th="close" aria-label="Закрыть">‹</button>'
 +'<b>Тема оформления<small>живая настройка интерфейса</small></b>'
-+'<button class="thbtn" type="button" data-th="rand" title="Случайная тема">🎲</button>'
-+'<button class="thbtn" type="button" data-th="reset" title="Сбросить">↺</button></div>'
++'<button class="thbtn" type="button" data-th="rand" title="Случайная тема"></button>'
++'<button class="thbtn" type="button" data-th="reset" title="Сбросить">Сброс</button></div>'
 +'<div class="th-b" id="thb"></div>';
 var app=document.getElementById('app')||document.body;
 app.appendChild(el);
@@ -239,7 +239,7 @@ var obj;try{obj=JSON.parse(decodeURIComponent(escape(atob(String(j.content).repl
 obj.theme=exportObj();obj.v=Date.now();
 var body={message:'KK: тема оформления',content:btoa(unescape(encodeURIComponent(JSON.stringify(obj)))),sha:j.sha,branch:c.branch||'main'};
 return fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)})}).then(function(r){
-if(r&&r.ok)say('Тема ушла всем ✅ Обновится за 10–15 мин');else if(r)say('GitHub ответил '+r.status+' — проверь токен')}).catch(function(){say('Сеть не пустила')})}
+if(r&&r.ok)say('Тема ушла всем Обновится за 10–15 мин');else if(r)say('GitHub ответил '+r.status+' — проверь токен')}).catch(function(){say('Сеть не пустила')})}
 function cafe(){localStorage.removeItem(TK);S=null;apply(false);
 fetch('kk-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
 if(j&&j.theme){S=j.theme;W(TK,S)}apply(false);render();say('Вернул тему кафе')}).catch(function(){
@@ -256,7 +256,7 @@ else if(a==='rand'){var p=P(),base=Math.floor(Math.random()*360);
 p.hue=base;p.sat=18+Math.floor(Math.random()*36);p.light=5+Math.floor(Math.random()*8);
 p.acc=(base+(Math.random()<.5?150+Math.random()*70:20+Math.random()*40))%360;
 p.accSat=62+Math.floor(Math.random()*34);p.accL=50+Math.floor(Math.random()*16);
-p.rad=Math.floor(Math.random()*22);p.glow=Math.floor(Math.random()*32);p.ov={};S=p;W(TK,p);apply();render();say('Случайная тема 🎲')}
+p.rad=Math.floor(Math.random()*22);p.glow=Math.floor(Math.random()*32);p.ov={};S=p;W(TK,p);apply();render();say('Случайная тема ')}
 else if(a==='reset'){S=JSON.parse(JSON.stringify(DEF));S.ov={};W(TK,S);apply();render();say('Вернул «Круассан»')}
 else if(a==='clearov'){var p3=P();p3.ov={};S=p3;W(TK,p3);apply();render()}
 else if(a==='css'){var txt=cssText();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){say('CSS скопирован')},function(){say('Скопируй вручную')});else say('Копирование недоступно')}
@@ -265,7 +265,7 @@ else if(a==='imp'){var ip=document.createElement('input');ip.type='file';ip.acce
 else if(a==='pub'){if(!adm()){say('Только администратор');return}publish()}
 else if(a==='cafe')cafe()}
 function hook(){var hd=document.querySelector('.hd');if(!hd||document.getElementById('thbtn'))return;
-var b=document.createElement('button');b.className='ib';b.id='thbtn';b.type='button';b.title='Тема оформления';b.setAttribute('aria-label','Тема оформления');b.innerHTML='🎨';
+var b=document.createElement('button');b.className='ib';b.id='thbtn';b.type='button';b.title='Тема оформления';b.setAttribute('aria-label','Тема оформления');b.innerHTML='Тема';
 b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open()},false);
 var gear=hd.querySelector('[data-a="set"]');hd.insertBefore(b,gear||null)}
 function patchFetch(){
@@ -288,6 +288,6 @@ if(j&&j.theme&&!S){S=j.theme;W(TK,S);apply(false)}}).catch(function(){});
 setInterval(function(){if(document.hidden)return;
 fetch('kk-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
 if(j&&j.theme&&JSON.stringify(j.theme)!==JSON.stringify(S)){S=j.theme;W(TK,S);apply(false);
-if(el&&el.className.indexOf('on')>=0)render();say('Пришла новая тема кафе 🎨')}}).catch(function(){})},300000)}
+if(el&&el.className.indexOf('on')>=0)render();say('Пришла новая тема кафе ')}}).catch(function(){})},300000)}
 ready(boot);
 })();
