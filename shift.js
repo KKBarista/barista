@@ -227,7 +227,11 @@ return h+'</div>'}
 function meCard(s){var c=cfg();if(!c.me)return'';var i,p=null;
 for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];if(!p)return'';
 var td=todayD(),x=td?p.days[td]:null,nx=null,nd=0;
-for(i=td||1;i<=s.maxd;i++){var y=p.days[i];if(y&&y.s){nx=y;nd=i;break}}
+var nowM=new Date().getHours()*60+new Date().getMinutes();
+var todayDone=x&&x.s&&(function(){var a=mins(x.s),b=mins(x.e);if(a==null)return false;if(b==null)b=a+60;if(b<=a)b+=1440;return nowM>=b})();
+var start=(td||0)+1;if(td&&x&&x.s&&!todayDone)start=td;
+for(i=start;i<=s.maxd;i++){var y=p.days[i];if(y&&y.s){nx=y;nd=i;break}}
+if(!nx&&td>0){for(i=1;i<td;i++){var y2=p.days[i];if(y2&&y2.s){nx=y2;nd=i;break}}}
 var h='<div class="sh-me"><div class="sh-line" style="margin:0 0 6px"><b>'+esc(p.name)+'</b><span class="pill go">'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+'</span></div>';
 if(x&&x.s)h+='<div class="sh-big">'+esc(txt(x))+'</div><div class="sh-meta">'+(isNow(x)?'сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>';
 else if(nx)h+='<div class="sh-big">'+esc(txt(nx))+'</div><div class="sh-meta">ближайшая смена '+nd+' числа</div>';
