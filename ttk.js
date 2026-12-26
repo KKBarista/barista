@@ -1,7 +1,7 @@
 /* Круассан: редактирование ТТК админом + публикация всем */
 (function(){
 var KEY='kkbar9',PK='kkpub',TK='kktrash';
-var CATS=[['ng','НГ спешл','🎄'],['classic','Кофе классика','☕'],['signature','Кофе авторский','✨'],['cold','Холодный кофе','🧊'],['noncoffee','Какао и матча','🍫'],['lemonade','Лимонады','🍋'],['shake','Милкшейки','🥤'],['tea','Чаи авторские','🍵'],['tealeaf','Чай листовой','🫖'],['warm','Согревающие','🔥'],['alco','Коктейли алко','🍸'],['noalco','Коктейли б/а','🍹'],['pf','П/Ф заготовки','🧪'],['takeout','Вынос','🥡']];
+var CATS=[['ng','НГ спешл',''],['classic','Кофе классика',''],['signature','Кофе авторский',''],['cold','Холодный кофе',''],['noncoffee','Какао и матча',''],['lemonade','Лимонады',''],['shake','Милкшейки',''],['tea','Чаи авторские',''],['tealeaf','Чай листовой',''],['warm','Согревающие',''],['alco','Коктейли алко',''],['noalco','Коктейли б/а',''],['pf','П/Ф заготовки',''],['takeout','Вынос','']];
 function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function W(k,v){try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){say('Память браузера переполнена');return 0}}
 function ST(){return J(KEY,{})}
@@ -65,7 +65,7 @@ say('Публикую…',9000);
 fetch(api,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(j){
 var pl={message:'KK: обновление ТТК и сроков',content:body,branch:c.branch||'main'};if(j&&j.sha)pl.sha=j.sha;
 return fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(pl)})}).then(function(r){
-if(r&&r.ok){c.base=localSig();c.at=Date.now();SETCFG(c);say('Опубликовано ✅ У всех обновится за 10–15 мин');check();cb&&cb(1)}
+if(r&&r.ok){c.base=localSig();c.at=Date.now();SETCFG(c);say('Опубликовано У всех обновится за 10–15 мин');check();cb&&cb(1)}
 else{say('GitHub ответил '+(r?r.status:'ошибкой')+' — проверь токен и права Contents: write',5000);cb&&cb(0)}}).catch(function(){say('Сеть не пустила. Скачай файл и залей вручную',5000);cb&&cb(0)})}
 function download(){try{var b=new Blob([payload()],{type:'application/json;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='kk-data.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a)},900);say('Файл сохранён — залей в репозиторий')}catch(e){say('Браузер не дал скачать')}}
 function revert(){say('Возвращаю опубликованную версию…');remote(function(j){if(!j){say('Не смог получить kk-data.json');return}
@@ -146,7 +146,7 @@ function commit(obj,pub){var s=ST(),arr=s.ttk||[],i,f=0;
 for(i=0;i<arr.length;i++)if(arr[i].id===obj.id){arr[i]=obj;f=1}
 if(!f)arr.push(obj);
 s.ttk=arr;if(!W(KEY,s))return;
-if(pub||CFG().auto){publish(function(ok){say(ok?'Карта «'+obj.n+'» ушла всем ✅':'Сохранено на телефоне. Опубликуй вручную');reload(900)})}
+if(pub||CFG().auto){publish(function(ok){say(ok?'Карта «'+obj.n+'» ушла всем ':'Сохранено на телефоне. Опубликуй вручную');reload(900)})}
 else{say('Сохранено. Нажми «Опубликовать», чтобы увидели все');reload()}}
 function removeCard(id){var s=ST(),arr=s.ttk||[],i,d=null;
 for(i=0;i<arr.length;i++)if(arr[i].id===id){d=arr[i];arr.splice(i,1);break}
