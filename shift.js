@@ -233,14 +233,23 @@ return h}
 function defView(){return window.innerWidth<760?'week':'month'}
 function meCard(s){
 var c=cfg();if(!c.me)return '';
-var i,p=null;for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];
+var i,p=null;
+for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];
 if(!p)return '';
-var td=todayD(),x=td?p.days[td]:null,next=null,nd=0;
-for(i=1;i<=s.maxd;i++){var dd=td?i:1;if(td&&i<td)continue;var y=p.days[i];if(y&&y.s){next=y;nd=i;break}}
+var td=todayD();
+var x=(td>0&&p.days[td]&&p.days[td].s)?p.days[td]:null;
+var nx=null,nd=0;
+for(i=td+1;i<=s.maxd;i++){if(p.days[i]&&p.days[i].s){nx=p.days[i];nd=i;break}}
 var h='<div class="sh-me"><div class="sh-line" style="margin:0 0 6px"><b>'+esc(p.name)+'</b><span class="pill go">'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+'</span></div>';
-if(x&&x.s)h+='<div class="sh-big">'+esc(shiftTxt(x))+'</div><div class="sh-meta">'+(isNow(x)?'<span class="sh-now"></span>сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>';
-else if(next)h+='<div class="sh-big">'+esc(next.s+(next.e?'–'+next.e:''))+'</div><div class="sh-meta">ближайшая смена '+nd+' числа · через '+(td?nd-td:nd)+' дн</div>';
-else h+='<div class="sh-meta">смен в этом месяце нет</div>';
+if(x){
+h+='<div class="sh-big">'+esc(shiftTxt(x))+'</div><div class="sh-meta">'+(isNow(x)?'<span class="sh-now"></span>сейчас на смене':'сегодня · '+(x.h||0)+' ч')+'</div>';
+}
+if(nx){
+var lbl;
+if(td>0){var dl=nd-td;lbl=dl<=1?'завтра':('через '+dl+' дн')}else{lbl=nd+' числа'}
+h+='<div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--ln)"><div class="sh-meta">следующая смена · '+lbl+'</div><div style="font:17px var(--mo);color:var(--tx)">'+esc(shiftTxt(nx))+'</div></div>';
+}
+if(!x&&!nx)h+='<div class="sh-meta">смен в этом месяце нет</div>';
 h+='<div class="sh-line" style="margin:8px 0 0"><span class="sh-meta">'+p.cnt+' смен · '+(p.total||0)+' ч за месяц</span><button type="button" class="btn sm" data-sh="unpin">это не я</button></div>';
 return h}
 function grid(s,week){
