@@ -339,7 +339,7 @@ if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){say('С
 },true);
 function timer(){if(timer._t)clearInterval(timer._t);timer._t=setInterval(function(){if(!document.hidden)load(false)},(cfg().iv||5)*60000)}
 function boot(){
-ensure();timer();
+addClock();ensure();timer();
 try{new MutationObserver(function(){ensure()}).observe(document.getElementById('tb'),{childList:true})}catch(e){}
 setTimeout(ensure,500);setTimeout(ensure,1800);setInterval(ensure,6000);
 setTimeout(function(){load(false)},900);
