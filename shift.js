@@ -203,7 +203,7 @@ function isNow(x){if(!x||!x.s||!x.e)return false;var n=new Date(),m=n.getHours()
 function txt(x){if(!x)return'—';return x.label||x.s+(x.e?'–'+x.e:'')}
 function defView(){return window.innerWidth<760?'week':'month'}
 function controls(s){var c=cfg(),h='',i,v=c.view||defView();
-h+='<div class="sh-ctl"><div class="srch" style="margin-bottom:8px"><span class="ic">⌕</span><input id="shq" type="search" placeholder="Имя или фамилия…" value="'+esc(c.q)+'" autocomplete="off">'+(c.q?'<button class="cl" type="button" data-sh="clr">✕</button>':'')+'</div>';
+h+='<div class="sh-ctl"><div class="srch" style="margin-bottom:8px"><span class="ic"></span><input id="shq" type="search" placeholder="Имя или фамилия…" value="'+esc(c.q)+'" autocomplete="off">'+(c.q?'<button class="cl" type="button" data-sh="clr">✕</button>':'')+'</div>';
 h+='<div class="chips" style="padding-bottom:6px"><button type="button" class="ch'+(c.loc==='все'?' on':'')+'" data-sh="loc" data-v="все">все точки<i>'+s.people.length+'</i></button>';
 for(i=0;i<s.locs.length;i++){var n=0,j;for(j=0;j<s.people.length;j++)if(s.people[j].loc===s.locs[i])n++;
 h+='<button type="button" class="ch'+(c.loc===s.locs[i]?' on':'')+'" data-sh="loc" data-v="'+esc(s.locs[i])+'">'+esc(s.locs[i].replace(/\s*\(.*?\)\s*/,''))+'<i>'+n+'</i></button>'}
@@ -212,7 +212,7 @@ h+='</div><div class="sh-line"><div class="seg" style="flex:1;min-width:210px">'
 h+='</div></div><div class="sh-line"><select id="shsheet" style="flex:1;min-width:120px">';
 for(i=0;i<DATA.sheets.length;i++)h+='<option'+(DATA.sheets[i].title===s.title?' selected':'')+'>'+esc(DATA.sheets[i].title)+'</option>';
 h+='</select><select id="shsort" style="flex:1;min-width:110px"><option value="name"'+(c.sort==='name'?' selected':'')+'>по имени</option><option value="hours"'+(c.sort==='hours'?' selected':'')+'>по часам</option><option value="shifts"'+(c.sort==='shifts'?' selected':'')+'>по сменам</option></select></div>';
-h+='<div class="sh-line"><button type="button" class="btn sm'+(c.only?' go':'')+'" data-sh="only">только я</button><button type="button" class="btn sm'+(c.fl?'':' dg')+'" data-sh="fl">фриланс '+(c.fl?'вкл':'выкл')+'</button>'+(DATA.fresh.length?'<button type="button" class="btn sm'+(c.newOnly?' go':'')+'" data-sh="new">новые '+DATA.fresh.length+'</button>':'')+'<button type="button" class="btn sm" data-sh="links">листы</button><button type="button" class="btn sm" data-sh="refresh">↻</button></div>';
+h+='<div class="sh-line"><button type="button" class="btn sm'+(c.only?' go':'')+'" data-sh="only">только я</button><button type="button" class="btn sm'+(c.fl?'':' dg')+'" data-sh="fl">фриланс '+(c.fl?'вкл':'выкл')+'</button>'+(DATA.fresh.length?'<button type="button" class="btn sm'+(c.newOnly?' go':'')+'" data-sh="new">новые '+DATA.fresh.length+'</button>':'')+'<button type="button" class="btn sm" data-sh="links">листы</button><button type="button" class="btn sm" data-sh="refresh">Обновить</button></div>';
 h+='<div class="sh-line"><span class="sh-meta" id="shst">'+(busy?'читаю таблицу…':'обновлено '+ago(DATA.at))+'</span><span class="sh-meta" style="text-align:right">авто каждые '+c.iv+' мин</span><select id="shiv" style="max-width:92px"><option value="1"'+(c.iv===1?' selected':'')+'>1 мин</option><option value="5"'+(c.iv===5?' selected':'')+'>5 мин</option><option value="15"'+(c.iv===15?' selected':'')+'>15 мин</option></select></div>';
 if(note)h+='<div class="nt" style="margin:8px 0 0">'+esc(note)+'</div>';
 return h+'</div>'}
@@ -254,7 +254,7 @@ for(i=0;i<list.length;i++){var p=list[i],td=todayD(),x=td?p.days[td]:null;
 h+='<div class="sh-p" data-sh="person" data-v="'+esc(p.id)+'"><span class="av">'+esc(ini(p.name))+'</span><span style="flex:1;min-width:0"><b>'+hl(p.name,c.q)+(DATA.fresh.indexOf(p.name)>=0?' <span class="pill go">new</span>':'')+'</b><span>'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+(x&&x.s?' · сегодня '+esc(txt(x)):'')+'</span></span><span class="rt"><b>'+(p.total||0)+'</b><span>ч · '+p.cnt+' см</span></span></div>'}
 return h}
 function render(){if(!el)return;var s=curSheet();
-if(!s){el.innerHTML='<div class="sh-ctl"><p class="k">график смен</p><div class="sh-empty">'+(busy?'Читаю таблицу…':'Листы не прочитались.')+'<br><br><button type="button" class="btn sm go" data-sh="links">Указать листы</button> <button type="button" class="btn sm" data-sh="refresh">↻ ещё раз</button></div></div>';return}
+if(!s){el.innerHTML='<div class="sh-ctl"><p class="k">график смен</p><div class="sh-empty">'+(busy?'Читаю таблицу…':'Листы не прочитались.')+'<br><br><button type="button" class="btn sm go" data-sh="links">Указать листы</button> <button type="button" class="btn sm" data-sh="refresh">Обновить ещё раз</button></div></div>';return}
 var v=cfg().view||defView(),h='<div class="sh-wrap">'+controls(s)+meCard(s);
 if(v==='month')h+=grid(s,false);
 else if(v==='week')h+=grid(s,true);
@@ -284,14 +284,14 @@ var F=document.getElementById('ovf');F.innerHTML='<button type="button" class="b
 F.style.display='flex';o.className='ov on'}
 function ensure(){try{
 var vw=document.getElementById('vw'),tb=document.getElementById('tb');if(!vw||!tb)return;
-if(!tb.querySelector('[data-sh="tab"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-sh','tab');b.innerHTML='<em>📅</em><span>График</span>';tb.appendChild(b)}
+if(!tb.querySelector('[data-sh="tab"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-sh','tab');b.innerHTML='<em></em><span>График</span>';tb.appendChild(b)}
 if(!document.getElementById('sc-shift')){var d=document.createElement('div');d.className='sc';d.id='sc-shift';vw.appendChild(d)}
 el=document.getElementById('sc-shift');
 try{render()}catch(e){el.innerHTML='<div class="sh-ctl"><p class="k">график смен</p><div class="sh-empty">Сбой чтения графика: '+esc(e.message)+'<br><br><button type="button" class="btn sm go" data-sh="lclear">Сбросить кэш графика</button></div></div>'}
 if(active){var bs=tb.querySelectorAll('button'),i;for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-sh')==='tab'?'on':'';if(el&&el.className.indexOf('on')<0)el.className='sc on'}
 }catch(e){}}
 if(!document.getElementById('sc-shift')){var d=document.createElement('div');d.className='sc';d.id='sc-shift';vw.appendChild(d);el=d;render()}else el=document.getElementById('sc-shift');
-if(!tb.querySelector('[data-sh="tab"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-sh','tab');b.innerHTML='<em>📅</em><span>График</span>';tb.appendChild(b)}
+if(!tb.querySelector('[data-sh="tab"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-sh','tab');b.innerHTML='<em></em><span>График</span>';tb.appendChild(b)}
 if(active){var bs=tb.querySelectorAll('button'),i;for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-sh')==='tab'?'on':'';if(el&&el.className.indexOf('on')<0)el.className='sc on'}}
 function show(){active=true;var ss=document.querySelectorAll('.sc'),i;for(i=0;i<ss.length;i++)ss[i].className='sc';if(el)el.className='sc on';render();ensure();var vw=document.getElementById('vw');if(vw)vw.scrollTop=0}
 document.addEventListener('click',function(ev){var t=ev.target;
