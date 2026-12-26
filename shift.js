@@ -176,6 +176,24 @@ var CSS='.sh-wrap{display:flex;flex-direction:column;gap:10px}'
 +'.sh-big{font:26px var(--mo);color:var(--go);line-height:1.1}'
 +'.sh-empty{text-align:center;padding:26px 14px;color:var(--di);border:1px dashed var(--ln2);border-radius:14px;font-size:12.5px}';
 var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+function addClock(){
+var hd=document.querySelector('.hd');
+if(!hd||document.getElementById('clock'))return;
+var b=hd.querySelector('b');
+if(!b)return;
+var span=document.createElement('span');
+span.id='clock';
+span.style.cssText='display:block;font:9.5px var(--mo);color:var(--di);margin-top:2px';
+b.appendChild(span);
+function update(){
+var now=new Date(),D=['вс','пн','вт','ср','чт','пт','сб'];
+var d=now.getDate(),m=now.getMonth()+1;
+var hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
+span.textContent=D[now.getDay()]+' · '+(d<10?'0':'')+d+'.'+(m<10?'0':'')+m+'.'+now.getFullYear()+' · '+hh+':'+mm;
+}
+update();
+setInterval(update,30000);
+}
 function ini(n){var p=String(n).split(/\s+/);return((p[0]||'')[0]||'')+((p[1]||'')[0]||'')}
 function matchQ(p,q){if(!q)return true;var a=norm(q).split(' ').filter(Boolean),i,hay=p.key+' '+p.lat+' '+norm(p.loc);
 for(i=0;i<a.length;i++)if(hay.indexOf(a[i])<0)return false;return true}
