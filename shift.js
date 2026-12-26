@@ -92,7 +92,12 @@ for(i=0;i<order.length;i++){var d=new Date(n.getFullYear(),n.getMonth()+order[i]
 out.push({name:MONN[d.getMonth()]+' '+String(d.getFullYear()).slice(2)});
 out.push({name:MONN[d.getMonth()]+' '+d.getFullYear()})}
 return out}
-var DATA=J(SK,{sheets:[],at:0,list:[],disc:0,fresh:[]}),busy=false,active=false,el=null,note='';
+var DATA=J(SK,{});if(!DATA||typeof DATA!=='object')DATA={};
+if(!Array.isArray(DATA.sheets))DATA.sheets=[];
+if(!Array.isArray(DATA.list))DATA.list=[];
+if(!Array.isArray(DATA.fresh))DATA.fresh=[];
+if(!DATA.at)DATA.at=0;if(!DATA.disc)DATA.disc=0;
+var busy=false,active=false,el=null,note='';
 function curSheet(){var c=cfg(),i;if(!DATA.sheets.length)return null;
 for(i=0;i<DATA.sheets.length;i++)if(DATA.sheets[i].title===c.sheet)return DATA.sheets[i];
 var n=new Date();for(i=0;i<DATA.sheets.length;i++){var my=DATA.sheets[i].my;if(my&&my.m===n.getMonth()&&my.y===n.getFullYear())return DATA.sheets[i]}
