@@ -282,7 +282,14 @@ var o=document.getElementById('ov');document.getElementById('ovt').innerHTML='Л
 document.getElementById('ovb').innerHTML=h;
 var F=document.getElementById('ovf');F.innerHTML='<button type="button" class="btn" data-a="back">Отмена</button><button type="button" class="btn dg" data-sh="lclear">Сбросить</button><button type="button" class="btn go" data-sh="lsave">Сохранить</button>';
 F.style.display='flex';o.className='ov on'}
-function ensure(){var vw=document.getElementById('vw'),tb=document.getElementById('tb');if(!vw||!tb)return;
+function ensure(){try{
+var vw=document.getElementById('vw'),tb=document.getElementById('tb');if(!vw||!tb)return;
+if(!tb.querySelector('[data-sh="tab"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-sh','tab');b.innerHTML='<em>📅</em><span>График</span>';tb.appendChild(b)}
+if(!document.getElementById('sc-shift')){var d=document.createElement('div');d.className='sc';d.id='sc-shift';vw.appendChild(d)}
+el=document.getElementById('sc-shift');
+try{render()}catch(e){el.innerHTML='<div class="sh-ctl"><p class="k">график смен</p><div class="sh-empty">Сбой чтения графика: '+esc(e.message)+'<br><br><button type="button" class="btn sm go" data-sh="lclear">Сбросить кэш графика</button></div></div>'}
+if(active){var bs=tb.querySelectorAll('button'),i;for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-sh')==='tab'?'on':'';if(el&&el.className.indexOf('on')<0)el.className='sc on'}
+}catch(e){}}
 if(!document.getElementById('sc-shift')){var d=document.createElement('div');d.className='sc';d.id='sc-shift';vw.appendChild(d);el=d;render()}else el=document.getElementById('sc-shift');
 if(!tb.querySelector('[data-sh="tab"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-sh','tab');b.innerHTML='<em>📅</em><span>График</span>';tb.appendChild(b)}
 if(active){var bs=tb.querySelectorAll('button'),i;for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-sh')==='tab'?'on':'';if(el&&el.className.indexOf('on')<0)el.className='sc on'}}
