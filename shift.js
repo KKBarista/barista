@@ -1,4 +1,4 @@
-/* Круассан · График смен (ИСПРАВЛЕНА логика дат: теперь игнорирует прошедшие смены) */
+/* Круассан · График смен (показывает и текущую, и следующую смену) */
 (function(){
 "use strict";
 var DOC='1nG8hP3xTNZUofbfEjB06dJ0Iu8aHVPRqWHUZ1lAVn7Q';
@@ -197,7 +197,6 @@ if(c.sort==='name')o.sort(function(a,b){return a.name.localeCompare(b.name,'ru')
 if(c.sort==='hours')o.sort(function(a,b){return(b.total||0)-(a.total||0)});
 if(c.sort==='shifts')o.sort(function(a,b){return b.cnt-a.cnt});return o}
 function cls(x){if(!x)return'';if(x.label)return'mark';var h=x.h||0;return h>=12?'long':h>=8?'mid':'short'}
-function isNow(x){if(!x||!x.s||!x.e)return false;var n=new Date(),m=n.getHours()*60+n.getMinutes(),a=mins(x.s),b=mins(x.e);if(b<=a)b+=1440;return m>=a&&m<=b}
 function txt(x){if(!x)return'—';return x.label||x.s+(x.e?'–'+x.e:'')}
 function defView(){return window.innerWidth<760?'week':'month'}
 
@@ -216,98 +215,85 @@ h+='<div class="sh-line"><span class="sh-meta" id="shst">'+(busy?'читаю…'
 if(note)h+='<div class="nt" style="margin:8px 0 0">'+esc(note)+'</div>';
 return h+'</div>'}
 
-/* ИСПРАВЛЕННАЯ ЛОГИКА: строго игнорирует смены, дата которых уже прошла */
+/* ИЩЕМ ДВЕ СМЕНЫ: текущую (если идёт прямо сейчас) и следующую (после неё) */
 function meCard(s){
 var c=cfg();if(!c.me)return '';
 var i,p=null;
 for(i=0;i<s.people.length;i++)if(norm(s.people[i].name)===norm(c.me))p=s.people[i];
 if(!p)return '';
 
-var now = new Date();
-var currentY = now.getFullYear();
-var currentM = now.getMonth();
-var currentD = now.getDate();
-var currentMins = now.getHours()*60 + now.getMinutes();
-var todayStart = new Date(currentY, currentM, currentD);
+var now=new Date();
+var curY=now.getFullYear(),curM=now.getMonth(),curD=now.getDate();
+var curMins=now.getHours()*60+now.getMinutes();
+var todayStart=new Date(curY,curM,curD);
 
-var nextShift = null;
-var nextShiftDate = null;
-var nextShiftTxt = '';
-var nextShiftLbl = '';
+/* Собираем все будущие смены по всем листам в порядке дат */
+var allShifts=[];
+for(var si=0;si<DATA.sheets.length;si++){
+  var sheet=DATA.sheets[si];
+  if(!sheet||!sheet.my)continue;
+  var personInSheet=null;
+  for(var pi=0;pi<sheet.people.length;pi++){
+    if(norm(sheet.people[pi].name)===norm(c.me)){personInSheet=sheet.people[pi];break}
+  }
+  if(!personInSheet)continue;
+  var y=sheet.my.y,m=sheet.my.m;
+  for(var d=1;d<=sheet.maxd;d++){
+    var shift=personInSheet.days[d];
+    if(!shift||!shift.s)continue;
+    var shiftDate=new Date(y,m,d);
+    if(shiftDate<todayStart)continue;
+    /* Если сегодня — пропускаем только если смена уже закончилась */
+    var isToday=(y===curY&&m===curM&&d===curD);
+    if(isToday&&shift.e){
+      var endM=mins(shift.e);
+      if(endM!==null&&curMins>=endM)continue;
+    }
+    allShifts.push({date:shiftDate,y:y,m:m,d:d,shift:shift,isToday:isToday});
+  }
+}
+/* Сортируем по дате */
+allShifts.sort(function(a,b){return a.date-b.date});
 
-for(var si=0; si<DATA.sheets.length; si++){
-  var sheet = DATA.sheets[si];
-  if(!sheet || !sheet.my) continue;
-  
-  var personInSheet = null;
-  for(var pi=0; pi<sheet.people.length; pi++){
-    if(norm(sheet.people[pi].name) === norm(c.me)){
-      personInSheet = sheet.people[pi];
-      break;
+var currentShift=null,nextShift=null;
+if(allShifts.length>0){
+  var first=allShifts[0];
+  if(first.isToday){
+    /* Проверяем, идёт ли смена прямо сейчас */
+    var startM=mins(first.shift.s),endM=mins(first.shift.e);
+    if(startM!==null&&endM!==null){
+      var e=endM;if(e<startM)e+=1440;
+      if(curMins>=startM&&curMins<=e)currentShift=first;
     }
+    if(currentShift&&allShifts.length>1)nextShift=allShifts[1];
+    else if(!currentShift)nextShift=first;
+  }else{
+    nextShift=first;
   }
-  if(!personInSheet) continue;
-  
-  var y = sheet.my.y;
-  var m = sheet.my.m;
-  
-  for(var d=1; d<=sheet.maxd; d++){
-    var shift = personInSheet.days[d];
-    if(!shift || !shift.s) continue;
-    
-    var shiftDate = new Date(y, m, d);
-    var isToday = (y === currentY && m === currentM && d === currentD);
-    
-    // Пропускаем смены, дата которых уже прошла
-    if (shiftDate < todayStart) {
-        if (!isToday) continue;
-        // Если это сегодня, проверяем, не закончилась ли смена
-        if (isToday && shift.e) {
-            var endMins = mins(shift.e);
-            if (endMins !== null && currentMins >= endMins) {
-                continue;
-            }
-        }
-    }
-    
-    // Это будущая или текущая активная смена
-    if (!nextShiftDate || shiftDate < nextShiftDate) {
-        nextShiftDate = shiftDate;
-        nextShift = shift;
-        
-        if (isToday) {
-            nextShiftLbl = 'сегодня';
-        } else {
-            var daysDiff = Math.round((shiftDate - todayStart) / (1000 * 60 * 60 * 24));
-            if (daysDiff === 1) nextShiftLbl = 'завтра';
-            else if (daysDiff > 1) nextShiftLbl = 'через ' + daysDiff + ' дн';
-            else nextShiftLbl = d + ' ' + (MONN[m]||'число');
-        }
-        nextShiftTxt = txt(shift);
-    }
-  }
+}
+
+function shiftLbl(sh){
+  if(!sh)return '';
+  var daysDiff=Math.round((sh.date-todayStart)/(1000*60*60*24));
+  if(sh.isToday)return 'сегодня';
+  if(daysDiff===1)return 'завтра';
+  if(daysDiff>1)return 'через '+daysDiff+' дн';
+  return sh.d+' '+MONN[sh.m];
 }
 
 var h='<div class="sh-me"><div class="sh-line" style="margin:0 0 6px"><b>'+esc(p.name)+'</b><span class="pill go">'+esc(p.loc.replace(/\s*\(.*?\)\s*/,''))+'</span></div>';
 
-if (nextShift) {
-    var isNow = false;
-    if (nextShiftDate.getFullYear() === currentY && nextShiftDate.getMonth() === currentM && nextShiftDate.getDate() === currentD && nextShift.s && nextShift.e) {
-        var startMins = mins(nextShift.s);
-        var endMins = mins(nextShift.e);
-        if (startMins !== null && endMins !== null) {
-            if (endMins < startMins) endMins += 1440;
-            if (currentMins >= startMins && currentMins <= endMins) {
-                isNow = true;
-            }
-        }
-    }
-    
-    h+='<div class="sh-big">'+esc(nextShiftTxt)+'</div>';
-    h+='<div class="sh-meta">'+(isNow?'<span class="sh-now"></span>сейчас на смене':'ближайшая смена · '+nextShiftLbl)+'</div>';
-} else {
-    h+='<div class="sh-meta">смен не найдено</div>';
+if(currentShift){
+  h+='<div class="sh-big">'+esc(txt(currentShift.shift))+'</div>';
+  h+='<div class="sh-meta"><span class="sh-now"></span>сейчас на смене · '+esc(shiftLbl(currentShift))+'</div>';
 }
+
+if(nextShift){
+  h+='<div class="sh-next"><div class="sh-meta">следующая смена · '+esc(shiftLbl(nextShift))+'</div>';
+  h+='<div style="font:17px var(--mo);color:var(--tx)">'+esc(txt(nextShift.shift))+'</div></div>';
+}
+
+if(!currentShift&&!nextShift)h+='<div class="sh-meta">смен не найдено</div>';
 
 h+='<div class="sh-line" style="margin:8px 0 0"><span class="sh-meta">'+p.cnt+' смен · '+(p.total||0)+' ч</span><button type="button" class="btn sm" data-sh="unpin">это не я</button></div></div>';
 return h}
@@ -324,7 +310,7 @@ if(c.loc==='все'&&p.loc!==last){last=p.loc;h+='<tr class="sh-loc"><td colspan
 h+='<tr><td class="nm" data-sh="person" data-v="'+esc(p.id)+'"><b>'+hl(p.name,c.q)+'</b><span>'+(p.total||0)+' ч · '+p.cnt+' см</span></td>';
 for(d=from;d<=to;d++){var x=p.days[d],dy2=s.days[d-1];
 h+='<td class="'+(dy2.we?'we ':'')+(d===td?'tod':'')+'">';
-h+=x?'<div class="sh-cell '+cls(x)+(isNow(x)&&d===td?' now':'')+'" data-sh="person" data-v="'+esc(p.id)+'"><b>'+esc(x.label||x.s)+'</b>'+(x.label?'':'<i>'+esc(x.e||'')+'</i><u>'+(x.h||0)+'ч</u>')+'</div>':'<div class="sh-off">·</div>';
+h+=x?'<div class="sh-cell '+cls(x)+'" data-sh="person" data-v="'+esc(p.id)+'"><b>'+esc(x.label||x.s)+'</b>'+(x.label?'':'<i>'+esc(x.e||'')+'</i><u>'+(x.h||0)+'ч</u>')+'</div>':'<div class="sh-off">·</div>';
 h+='</td>'}h+='</tr>'}
 return h+'</tbody></table></div><div class="sh-leg" style="margin-top:8px"><span><i style="background:var(--go)"></i>12ч+</span><span><i style="background:var(--ok)"></i>8–11ч</span><span><i style="background:var(--in)"></i>до 8ч</span><span><i style="background:var(--bad)"></i>отметка</span></div>'}
 
@@ -336,7 +322,7 @@ h+='<div class="cd"><p class="k">сегодня · '+td+' '+esc(s.title)+'</p>';
 if(!any)h+='<p class="mu" style="font-size:12.5px;margin:0">По фильтру сегодня никто не работает.</p>';
 for(var L in by){h+='<div class="sec" style="margin:12px 0 6px"><h2 style="font-size:14px">'+esc(L.replace(/\s*\(.*?\)\s*/,''))+'</h2><span>'+by[L].length+'</span></div>';
 for(i=0;i<by[L].length;i++){var pp=by[L][i],xx=pp.days[td];
-h+='<div class="sh-p" data-sh="person" data-v="'+esc(pp.id)+'"><span class="av">'+esc(ini(pp.name))+'</span><span style="flex:1;min-width:0"><b>'+(isNow(xx)?'<span class="sh-now"></span>':'')+hl(pp.name,cfg().q)+'</b><span>'+(xx.h||0)+' ч</span></span><span class="rt"><b>'+esc(txt(xx))+'</b><span>'+(isNow(xx)?'на смене':'смена')+'</span></span></div>'}}
+h+='<div class="sh-p" data-sh="person" data-v="'+esc(pp.id)+'"><span class="av">'+esc(ini(pp.name))+'</span><span style="flex:1;min-width:0"><b>'+hl(pp.name,cfg().q)+'</b><span>'+(xx.h||0)+' ч</span></span><span class="rt"><b>'+esc(txt(xx))+'</b><span>смена</span></span></div>'}}
 return h+'</div>'}
 
 function peopleView(s){var list=filtered(s),c=cfg(),h='<div class="sec" style="margin-top:4px"><h2>Люди</h2><span>'+list.length+' из '+s.people.length+'</span></div>',i;
@@ -362,7 +348,7 @@ function person(id){var s=curSheet(),p=null,i;if(!s)return;
 for(i=0;i<s.people.length;i++)if(s.people[i].id===id)p=s.people[i];if(!p)return;
 var td=todayD(),h='<div class="cd"><p class="k">'+esc(p.loc)+'</p><h2 style="font-family:var(--dp);font-size:21px;margin:0 0 7px">'+esc(p.name)+'</h2><span class="pill go">'+(p.total||0)+' ч</span><span class="pill">'+p.cnt+' смен</span>'+(p.fl?'<span class="pill">фриланс</span>':'')+'</div><div class="cd"><p class="k">смены · '+esc(s.title)+'</p>',any=0;
 for(i=1;i<=s.maxd;i++){var x=p.days[i];if(!x)continue;any++;var dy=s.days[i-1];
-h+='<div class="sh-day"><span class="dd">'+i+' '+(dy.dow>=0?DOW[dy.dow]:'')+'</span><span class="tt">'+(i===td&&isNow(x)?'<span class="sh-now"></span>':'')+esc(txt(x))+'</span><span class="hh">'+(x.h||0)+' ч</span></div>'}
+h+='<div class="sh-day"><span class="dd">'+i+' '+(dy.dow>=0?DOW[dy.dow]:'')+'</span><span class="tt">'+esc(txt(x))+'</span><span class="hh">'+(x.h||0)+' ч</span></div>'}
 if(!any)h+='<p class="mu" style="font-size:12.5px;margin:0">Смен нет.</p>';
 var o=document.getElementById('ov');if(!o)return;
 document.getElementById('ovt').innerHTML=p.name;document.getElementById('ovb').innerHTML=h+'</div>';
