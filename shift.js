@@ -276,8 +276,16 @@ el=document.getElementById('sc-shift');
 if(!tb.querySelector('[data-sh="tab"]')){var b=document.createElement('button');b.type='button';b.setAttribute('data-sh','tab');b.innerHTML='<em>📅</em><span>График</span>';tb.appendChild(b)}
 if(active){var bs=tb.querySelectorAll('button'),i;for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-sh')==='tab'?'on':'';
 if(el&&el.className.indexOf('on')<0)el.className='sc on';render()}}
-function show(){active=true;var ss=document.querySelectorAll('.sc'),i;for(i=0;i<ss.length;i++)ss[i].className='sc';if(el)el.className='sc on';render();ensure();var vw=document.getElementById('vw');if(vw)vw.scrollTop=0}
-document.addEventListener('click',function(ev){var t=ev.target;
+function show(){
+active=true;
+var ss=document.querySelectorAll('.sc'),i;
+for(i=0;i<ss.length;i++){
+  if(ss[i]!==el){ss[i].className='sc';ss[i].style.display='none'}
+}
+if(el){el.className='sc on';el.style.display='block'}
+render();ensure();
+var vw=document.getElementById('vw');if(vw)vw.scrollTop=0
+}
 while(t&&t!==document&&!(t.getAttribute&&t.getAttribute('data-sh')))t=t.parentNode;
 if(!t||t===document)return;
 var a=t.getAttribute('data-sh'),v=t.getAttribute('data-v'),c=cfg();
